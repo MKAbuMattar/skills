@@ -1,11 +1,28 @@
 ---
 name: python-script-developer
-description: Write production-ready Python CLI tools, automation scripts, and batch file processors with type hints, structured `logging` (never `print` for diagnostics), `argparse` interfaces, `pathlib` for filesystem work, specific exception handling, and cross-platform support (Linux, macOS, Windows). Use this skill whenever the user asks to create a Python script, `.py` utility, CLI tool, automation, batch processor, or data pipeline — including casual phrasings like "write a python script that ...", "automate this in python", "I need a small tool", or "give me a one-off processor". Also use when reviewing or hardening an existing Python script.
-license: MIT. See LICENSE for full terms.
-compatibility: Python 3.9+ on Linux, macOS, or Windows. Generated scripts target the same range.
+version: 1.0.0
+description: |
+  Write production-ready Python CLI tools, automation scripts, and batch file processors
+  with type hints, structured `logging` (never `print` for diagnostics), `argparse`
+  interfaces, `pathlib` for filesystem work, specific exception handling, and cross-
+  platform support (Linux, macOS, Windows). Use this skill whenever the user asks to
+  create a Python script, `.py` utility, CLI tool, automation, batch processor, or data
+  pipeline — including casual phrasings like "write a python script that ...", "automate
+  this in python", "I need a small tool", or "give me a one-off processor". Also use when
+  reviewing or hardening an existing Python script.
+license: MIT
+compatibility: claude-code opencode
+allowed-tools:
+  - Read
+  - Write
+  - Edit
+  - Grep
+  - Glob
+  - Bash
 metadata:
   author: mkabumattar
-  version: "1.0.0"
+  requirements: >-
+    Python 3.9+ on Linux, macOS, or Windows. Generated scripts target the same range.
 ---
 
 # Python Script Developer

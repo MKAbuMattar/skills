@@ -52,7 +52,7 @@ Tools for building more skills.
   npx skills@latest add MKAbuMattar/skills/skill-builder
   ```
 
-- **generic-by-design** — Scrub a skill, template, README, code repo, or any artifact for **organization-specific fingerprints** — internal cloud regions, branded SaaS products asserted as the user's stack, proprietary cloud-service abbreviations, hardcoded vendor URLs, source-skill author attributions, concept-author attributions (`<author>'s <concept>` patterns), org / company names, internal filesystem paths, stack-specific assertions (`"our setup uses X"`), and hardcoded scale fingerprints. Replaces each with a generic placeholder (`<vendor-saas>`, `<cloud-region>`, `registry.example.com`), role name, or multi-option illustrative list. Ships a `scan-fingerprints.sh` script that catches ~10 categories with line-numbered reports, **wordlists in `scripts/data/*.txt`** (tool data, separate from skill content — users add their own fork-source authors / org names / stack), a pattern catalog with placeholder-shaped examples, a keep-vs-mask decision matrix, RFC-2606 / RFC-5737 placeholder conventions, and synthetic worked before/after examples (Acme / Cumulus / Bastion / FrontEdge — no real vendors). Use whenever you see "generic-by-design okay", "scrub the proprietary refs", or "anonymize this template". The skill itself contains zero real vendor / author / region names.
+- **generic-by-design** — Scrub a skill, template, README, code repo, or any artifact for **organization-specific fingerprints** — internal cloud regions, branded SaaS products asserted as the user's stack, proprietary cloud-service abbreviations, hardcoded vendor URLs, source-skill author attributions, concept-author attributions (`<author>'s <concept>` patterns), org / company names, internal filesystem paths, stack-specific assertions (`"our setup uses X"`), and hardcoded scale fingerprints. Replaces each with a generic placeholder (`<vendor-saas>`, `<cloud-region>`, `registry.example.com`), role name, or multi-option illustrative list. Ships a `scan-fingerprints.sh` script that catches 10 categories with line-numbered reports, **wordlists in `scripts/data/`** (tool data, separate from skill content — copy the committed `*.txt.example` templates and add your own fork-source authors / org names / stack; the 5 wordlist-driven categories report `skipped` and withhold the clean verdict until you do, rather than printing a false all-clear), a pattern catalog with placeholder-shaped examples, a keep-vs-mask decision matrix, RFC-2606 / RFC-5737 placeholder conventions, and synthetic worked before/after examples (Acme / Cumulus / Bastion / FrontEdge — no real vendors). Use whenever you see "generic-by-design okay", "scrub the proprietary refs", or "anonymize this template". The skill itself contains zero real vendor / author / region names.
 
   ```
   npx skills@latest add MKAbuMattar/skills/generic-by-design
@@ -138,6 +138,20 @@ Tools for building more skills.
   npx skills@latest add MKAbuMattar/skills/humanizer
   ```
 
+- **ui-deslop** — The visual counterpart to `humanizer`: strip signs of AI-generated *design* from a UI so it reads as deliberate instead of templated. Catalogues **22 tells** — the purple-gradient hero, glassmorphism overload, sparkle/emoji iconography, default bento grids, cookie-cutter feature cards, shadow-stacked fake depth, hover-lift cards, colored left-border stripes, the universal fade-up entrance, eyebrow chips, radius and token soup, untouched component-library defaults, palette sprawl, and default-font syndrome. Patterns 14–22 come from measured DOM/CSS audits of AI-generated pages. Ships **GUARDRAILS** (the classification pass that stops you deleting a divider, a state indicator, a CSS triangle, or a label carrying real data), ready-made **audit greps** per pattern, and a draft → "what still looks AI?" → revise loop.
+
+  ```
+  npx skills@latest add MKAbuMattar/skills/ui-deslop
+  ```
+
+## Memory
+
+- **autodream** — Harvest replayable know-how from a working session into file-based memory, then consolidate the store so it stays honest. **Orient** (grep before writing, so you update instead of duplicating) → **Harvest** (procedures with their verification step, traps written symptom-first, decisions with the rejected alternative, user corrections) → **Consolidate** (five passes: contradiction, supersession, duplication, staleness, hygiene). The half that earns its keep is the **verification discipline**: a memory asserting a file or flag exists is a hypothesis, so check it — and note that a negative grep means "wrong target" as often as "claim is false". Includes mandatory credential and index-integrity gates, plus a `PreCompact` hook recipe for firing it automatically while the transcript is still in context.
+
+  ```
+  npx skills@latest add MKAbuMattar/skills/autodream
+  ```
+
 ## Manual install
 
 If you prefer not to use the `skills` CLI, clone and symlink:
@@ -164,19 +178,28 @@ ln -s "$PWD/skills/pre-commit-setup"          ~/.claude/skills/
 ln -s "$PWD/skills/architecture-audit"        ~/.claude/skills/
 ln -s "$PWD/skills/terraform-module-developer" ~/.claude/skills/
 ln -s "$PWD/skills/interactive-deck-builder" ~/.claude/skills/
+ln -s "$PWD/skills/ui-deslop"                 ~/.claude/skills/
+ln -s "$PWD/skills/autodream"                 ~/.claude/skills/
 ```
 
 For other clients, see each tool's skill discovery path in the [client showcase](https://agentskills.io/clients).
 
 ## Contributing
 
-PRs welcome. New skills must follow the [Agent Skills spec](https://agentskills.io/specification) — slim `SKILL.md` (under 200 lines), detail in `references/`, templates in `assets/`, MIT-licensed.
+PRs welcome. New skills must follow the [Agent Skills spec](https://agentskills.io/specification) — slim `SKILL.md` (under 200 lines), detail in `references/`, templates in `assets/`, MIT-licensed. Repo conventions and the frontmatter contract are in [AGENTS.md](AGENTS.md).
 
 The fastest path:
 
 ```bash
 bash skill-builder/scripts/new-skill.sh my-new-skill "Imperative description with casual phrasings the user might type..."
 bash skill-builder/scripts/validate-skill.sh ./my-new-skill   # aim for 100%
+```
+
+Before publishing anything adapted from internal work, scan it for organization-specific
+fingerprints:
+
+```bash
+bash generic-by-design/scripts/scan-fingerprints.sh ./my-new-skill
 ```
 
 ## License

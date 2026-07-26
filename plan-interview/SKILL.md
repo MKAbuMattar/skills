@@ -1,10 +1,24 @@
 ---
 name: plan-interview
-description: Interview the user one question at a time, branch-by-branch, until every decision in their plan or design is resolved and shared understanding is reached. Each question gets a recommended answer with rationale; questions answerable from the codebase are resolved by reading the code instead of asking. Use whenever the user wants to stress-test a plan interactively, walk through a design tree, resolve open decisions before implementing, or hits you with phrases like 'grill me on this', 'interview me about this plan', 'walk me through the decisions', 'help me clarify this design', or 'what am I missing'.
-license: MIT. See LICENSE for full terms.
+version: 1.0.0
+description: |
+  Interview the user one question at a time, branch-by-branch, until every decision in
+  their plan or design is resolved and shared understanding is reached. Each question gets
+  a recommended answer with rationale; questions answerable from the codebase are resolved
+  by reading the code instead of asking. Use whenever the user wants to stress-test a plan
+  interactively, walk through a design tree, resolve open decisions before implementing,
+  or hits you with phrases like 'grill me on this', 'interview me about this plan', 'walk
+  me through the decisions', 'help me clarify this design', or 'what am I missing'.
+license: MIT
+compatibility: claude-code opencode
+allowed-tools:
+  - Read
+  - Write
+  - Grep
+  - Glob
+  - AskUserQuestion
 metadata:
   author: MKAbuMattar
-  version: "1.0.0"
 ---
 
 # Plan Interview

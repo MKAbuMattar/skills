@@ -1,11 +1,33 @@
 ---
 name: makefile-script-developer
-description: Write production-ready GNU Makefiles with strict shell mode (`SHELL := /bin/bash` + `.SHELLFLAGS := -euo pipefail -c`), validated multi-environment configuration via `$(filter ...)`, pre-flight check targets (`check-tools`, `check-env`), structured logging with timestamps, confirmation gates for destructive ops, layered `.env` includes, platform detection, and self-documenting help. Use this skill whenever the user asks to write a Makefile, harden an existing one, add a target, build a deploy/release pipeline, automate Terraform/Helm/Kubernetes/Docker/build workflows, or expose tasks as `make <target>` — including casual phrasings like "write a Makefile", "add a make target", "automate this in make", "give me a build pipeline", or "clean up the Makefile". Also use when reviewing an existing Makefile for safety, error handling, or organization issues.
-license: MIT. See LICENSE for full terms.
-compatibility: GNU Make 3.81+ on Linux, macOS, or Windows (WSL/MSYS2/Git Bash). Generated Makefiles target the same range and assume `bash` is available — always set `SHELL := /bin/bash` so recipes get `pipefail`, `[[ ]]`, and arrays.
+version: 1.0.0
+description: |
+  Write production-ready GNU Makefiles with strict shell mode (`SHELL := /bin/bash` +
+  `.SHELLFLAGS := -euo pipefail -c`), validated multi-environment configuration via
+  `$(filter ...)`, pre-flight check targets (`check-tools`, `check-env`), structured
+  logging with timestamps, confirmation gates for destructive ops, layered `.env`
+  includes, platform detection, and self-documenting help. Use this skill whenever the
+  user asks to write a Makefile, harden an existing one, add a target, build a
+  deploy/release pipeline, automate Terraform/Helm/Kubernetes/Docker/build workflows, or
+  expose tasks as `make <target>` — including casual phrasings like "write a Makefile",
+  "add a make target", "automate this in make", "give me a build pipeline", or "clean up
+  the Makefile". Also use when reviewing an existing Makefile for safety, error handling,
+  or organization issues.
+license: MIT
+compatibility: claude-code opencode
+allowed-tools:
+  - Read
+  - Write
+  - Edit
+  - Grep
+  - Glob
+  - Bash
 metadata:
   author: mkabumattar
-  version: "1.0.0"
+  requirements: >-
+    GNU Make 3.81+ on Linux, macOS, or Windows (WSL/MSYS2/Git Bash). Generated Makefiles
+    target the same range and assume `bash` is available — always set `SHELL := /bin/bash`
+    so recipes get `pipefail`, `[[ ]]`, and arrays.
 ---
 
 # Makefile Script Developer
