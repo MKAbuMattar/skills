@@ -1,11 +1,28 @@
 ---
 name: linux-script-developer
-description: Write production-ready Bash scripts with strict error handling (`set -euo pipefail`), validated argument parsing, colored user feedback, and cross-platform compatibility (Linux, macOS, Windows via Git Bash/WSL). Use this skill whenever the user asks for a `.sh` script, a shell script, a Bash one-liner installer, a deployment script, an automation/CI script, a CLI wrapper, or a file-batch processor — including casual phrasings like "write a script to ...", "automate this in bash", or "make me a shell tool". Also use when reviewing or hardening an existing Bash script.
-license: MIT. See LICENSE for full terms.
-compatibility: Bash 4.0+ on Linux, macOS, or Windows (Git Bash, WSL, MSYS2). Generated scripts target the same range.
+version: 1.0.0
+description: |
+  Write production-ready Bash scripts with strict error handling (`set -euo pipefail`),
+  validated argument parsing, colored user feedback, and cross-platform compatibility
+  (Linux, macOS, Windows via Git Bash/WSL). Use this skill whenever the user asks for a
+  `.sh` script, a shell script, a Bash one-liner installer, a deployment script, an
+  automation/CI script, a CLI wrapper, or a file-batch processor — including casual
+  phrasings like "write a script to ...", "automate this in bash", or "make me a shell
+  tool". Also use when reviewing or hardening an existing Bash script.
+license: MIT
+compatibility: claude-code opencode
+allowed-tools:
+  - Read
+  - Write
+  - Edit
+  - Grep
+  - Glob
+  - Bash
 metadata:
   author: mkabumattar
-  version: "1.0.0"
+  requirements: >-
+    Bash 4.0+ on Linux, macOS, or Windows (Git Bash, WSL, MSYS2). Generated scripts target
+    the same range.
 ---
 
 # Linux Script Developer

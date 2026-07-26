@@ -1,11 +1,33 @@
 ---
 name: gitops-pipeline-developer
-description: Author production-ready GitOps release pipelines (Jenkins-style by default; portable patterns for GitHub Actions, GitLab CI, Drone) that combine Gitflow branching, Conventional Commits, automatic SemVer bumping, a SonarQube quality gate, Grype container image scanning, and an aggregated quality+security scorecard with policy alignment checks. Use this skill whenever the user wants to write or harden a CI/CD pipeline, set up a release flow, automate versioning, enforce conventional commits, gate merges on SonarQube, scan images with Grype, build a release scorecard, or hits you with phrases like "set up the CI", "write me a Jenkinsfile", "add SonarQube", "enforce conventional commits", "wire SemVer", "scan our images for CVEs", "add a quality gate", "CI for this repo", or "I need a release pipeline".
-license: MIT. See LICENSE for full terms.
-compatibility: Jenkins 2.x with Kubernetes plugin (default target). Patterns also map to GitHub Actions, GitLab CI, Drone, and Buildkite. Requires `git`, `bash`, `jq`, and `yq` on the build agent. Image build uses BuildKit (rootless); image scan uses Grype; signing uses cosign + a KMS / Vault transit key.
+version: 1.0.0
+description: |
+  Author production-ready GitOps release pipelines (Jenkins-style by default; portable
+  patterns for GitHub Actions, GitLab CI, Drone) that combine Gitflow branching,
+  Conventional Commits, automatic SemVer bumping, a SonarQube quality gate, Grype
+  container image scanning, and an aggregated quality+security scorecard with policy
+  alignment checks. Use this skill whenever the user wants to write or harden a CI/CD
+  pipeline, set up a release flow, automate versioning, enforce conventional commits, gate
+  merges on SonarQube, scan images with Grype, build a release scorecard, or hits you with
+  phrases like "set up the CI", "write me a Jenkinsfile", "add SonarQube", "enforce
+  conventional commits", "wire SemVer", "scan our images for CVEs", "add a quality gate",
+  "CI for this repo", or "I need a release pipeline".
+license: MIT
+compatibility: claude-code opencode
+allowed-tools:
+  - Read
+  - Write
+  - Edit
+  - Grep
+  - Glob
+  - Bash
 metadata:
   author: mkabumattar
-  version: "1.0.0"
+  requirements: >-
+    Jenkins 2.x with Kubernetes plugin (default target). Patterns also map to GitHub
+    Actions, GitLab CI, Drone, and Buildkite. Requires `git`, `bash`, `jq`, and `yq` on
+    the build agent. Image build uses BuildKit (rootless); image scan uses Grype; signing
+    uses cosign + a KMS / Vault transit key.
 ---
 
 # GitOps Pipeline Developer

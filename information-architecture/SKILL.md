@@ -1,10 +1,30 @@
 ---
 name: information-architecture
-description: Plan the structural and execution architecture of a feature, app, or site — produce both an `INFORMATION_ARCHITECTURE.md` (site map, navigation, content hierarchy, user flows, URL strategy, naming conventions, component reuse map) AND a phased `PLAN.md` (phases by impact/effort/risk, vertical-slice tasks with sub-tasks, dependencies, estimates, and a detailed task breakdown with Why/How/Impact/Effort). Use this skill whenever the user wants to plan a product or feature, design site structure, lay out information architecture, map user flows, organize content, break work into phases, build a roadmap, plan an implementation order, or hits you with phrases like "plan the IA", "map the structure", "break this into tasks", "give me a roadmap", "phase out the work", "create an enhancement plan", or "what should I build first". Also use when reviewing or refactoring an existing IA or project plan.
-license: MIT. See LICENSE for full terms.
+version: 1.0.0
+description: |
+  Plan the structural and execution architecture of a feature, app, or site — produce both
+  an `INFORMATION_ARCHITECTURE.md` (site map, navigation, content hierarchy, user flows,
+  URL strategy, naming conventions, component reuse map) AND a phased `PLAN.md` (phases by
+  impact/effort/risk, vertical-slice tasks with sub-tasks, dependencies, estimates, and a
+  detailed task breakdown with Why/How/Impact/Effort). Use this skill whenever the user
+  wants to plan a product or feature, design site structure, lay out information
+  architecture, map user flows, organize content, break work into phases, build a roadmap,
+  plan an implementation order, or hits you with phrases like "plan the IA", "map the
+  structure", "break this into tasks", "give me a roadmap", "phase out the work", "create
+  an enhancement plan", or "what should I build first". Also use when reviewing or
+  refactoring an existing IA or project plan.
+license: MIT
+compatibility: claude-code opencode
+allowed-tools:
+  - Read
+  - Write
+  - Edit
+  - Grep
+  - Glob
+  - Agent
+  - AskUserQuestion
 metadata:
   author: mkabumattar
-  version: "1.0.0"
 ---
 
 # Information Architecture

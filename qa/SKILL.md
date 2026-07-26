@@ -1,11 +1,31 @@
 ---
 name: qa
-description: Run an interactive QA session — the user describes bugs and issues conversationally, you ask brief clarifying questions, explore the codebase for domain context, decide whether to file one issue or break it down, and create durable user-focused GitHub issues via `gh issue create` — without referencing internal file paths or line numbers. Use this skill whenever the user wants to do QA, report bugs, file issues, walk through a list of problems, or hits you with phrases like "let's do a QA session", "I found a bug", "this is broken", "file this as an issue", "I have a few things to report", or "let's go through these one by one". Also use when the user is reviewing a deployed feature and wants to track defects.
-license: MIT. See LICENSE for full terms.
-compatibility: Requires `gh` CLI authenticated for the target repo. Designed for Claude Code (or any agent that supports a background `Explore` subagent).
+version: 1.0.0
+description: |
+  Run an interactive QA session — the user describes bugs and issues conversationally, you
+  ask brief clarifying questions, explore the codebase for domain context, decide whether
+  to file one issue or break it down, and create durable user-focused GitHub issues via
+  `gh issue create` — without referencing internal file paths or line numbers. Use this
+  skill whenever the user wants to do QA, report bugs, file issues, walk through a list of
+  problems, or hits you with phrases like "let's do a QA session", "I found a bug", "this
+  is broken", "file this as an issue", "I have a few things to report", or "let's go
+  through these one by one". Also use when the user is reviewing a deployed feature and
+  wants to track defects.
+license: MIT
+compatibility: claude-code opencode
+allowed-tools:
+  - Read
+  - Write
+  - Grep
+  - Glob
+  - Bash
+  - Agent
+  - AskUserQuestion
 metadata:
   author: mkabumattar
-  version: "1.0.0"
+  requirements: >-
+    Requires `gh` CLI authenticated for the target repo. Designed for Claude Code (or any
+    agent that supports a background `Explore` subagent).
 ---
 
 # QA

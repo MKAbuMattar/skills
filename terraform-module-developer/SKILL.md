@@ -1,11 +1,34 @@
 ---
 name: terraform-module-developer
-description: Build production-ready, multi-provider Terraform modules with the strict 8-file structure (4 root + 4 wrappers/) — typed variables prefixed with the resource name, count-conditional resources, dynamic blocks with iterator pattern, outputs using try/element/concat, full heredoc provider docs, and a wrapper module supporting batch ops via for_each. Generates a polished README.md with BEGIN_TF_DOCS / END_TF_DOCS markers so terraform-docs auto-injects inputs/outputs/providers/resources tables. Bundles a generic .terraform-docs.yml, .tflint.hcl, pre-commit fragment, security scanning (tflint + tfsec + checkov) and module testing patterns. Works with any Terraform provider — AWS, Azure, GCP, HuaweiCloud, OCI, DigitalOcean, Cloudflare, and community providers. Use whenever the user asks to create a Terraform module, IaC module, .tf module, scaffold a tf resource, wire terraform-docs, or hits you with 'make me a terraform module', 'scaffold a tf resource', 'wire up terraform-docs', or 'add a wrapper for batch ops'.
-license: MIT. See LICENSE for full terms.
-compatibility: Terraform 1.3+ (also OpenTofu 1.6+) with any provider. Tested patterns work with AWS, Azure, GCP, HuaweiCloud, OCI, DigitalOcean, Cloudflare, and community providers.
+version: 1.0.0
+description: |
+  Build production-ready, multi-provider Terraform modules with the strict 8-file
+  structure (4 root + 4 wrappers/) — typed variables prefixed with the resource name,
+  count-conditional resources, dynamic blocks with iterator pattern, outputs using
+  try/element/concat, full heredoc provider docs, and a wrapper module supporting batch
+  ops via for_each. Generates a polished README.md with BEGIN_TF_DOCS / END_TF_DOCS
+  markers so terraform-docs auto-injects inputs/outputs/providers/resources tables.
+  Bundles a generic .terraform-docs.yml, .tflint.hcl, pre-commit fragment, security
+  scanning (tflint + tfsec + checkov) and module testing patterns. Works with any
+  Terraform provider — AWS, Azure, GCP, HuaweiCloud, OCI, DigitalOcean, Cloudflare, and
+  community providers. Use whenever the user asks to create a Terraform module, IaC
+  module, .tf module, scaffold a tf resource, wire terraform-docs, or hits you with 'make
+  me a terraform module', 'scaffold a tf resource', 'wire up terraform-docs', or 'add a
+  wrapper for batch ops'.
+license: MIT
+compatibility: claude-code opencode
+allowed-tools:
+  - Read
+  - Write
+  - Edit
+  - Grep
+  - Glob
+  - Bash
 metadata:
   author: MKAbuMattar
-  version: "1.0.0"
+  requirements: >-
+    Terraform 1.3+ (also OpenTofu 1.6+) with any provider. Tested patterns work with AWS,
+    Azure, GCP, HuaweiCloud, OCI, DigitalOcean, Cloudflare, and community providers.
 ---
 
 # Terraform Module Developer

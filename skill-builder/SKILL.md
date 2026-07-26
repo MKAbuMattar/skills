@@ -1,11 +1,32 @@
 ---
 name: skill-builder
-description: Build a new Agent Skill that follows the agentskills.io specification and best practices — slim `SKILL.md` (≤ 200 lines / 5K tokens), valid kebab-case `name`, imperative `description` under 1024 chars, progressive disclosure via `references/`, bundled `assets/` and `scripts/`, and an MIT `LICENSE`. Use this skill whenever the user asks to create, scaffold, build, write, or author a new Agent Skill — including phrasings like "build a skill for X", "scaffold a new skill", "create an agent skill", "make me a skill that does X", "write a SKILL.md for ...", or "I want to publish a skill on agentskills.io". Also use when reviewing or refactoring an existing oversized `SKILL.md` (a sign that detail should be moved to `references/`).
-license: MIT. See LICENSE for full terms.
-compatibility: Requires bash 4.0+ and `python3` (used by the validator for line/token counts). Generated skills target the open Agent Skills format (https://agentskills.io/specification).
+version: 1.0.0
+description: |
+  Build a new Agent Skill that follows the agentskills.io specification and best practices
+  — slim `SKILL.md` (≤ 200 lines / 5K tokens), valid kebab-case `name`, imperative
+  `description` under 1024 chars, progressive disclosure via `references/`, bundled
+  `assets/` and `scripts/`, and an MIT `LICENSE`. Use this skill whenever the user asks to
+  create, scaffold, build, write, or author a new Agent Skill — including phrasings like
+  "build a skill for X", "scaffold a new skill", "create an agent skill", "make me a skill
+  that does X", "write a SKILL.md for ...", or "I want to publish a skill on
+  agentskills.io". Also use when reviewing or refactoring an existing oversized `SKILL.md`
+  (a sign that detail should be moved to `references/`).
+license: MIT
+compatibility: claude-code opencode
+allowed-tools:
+  - Read
+  - Write
+  - Edit
+  - Grep
+  - Glob
+  - Bash
+  - AskUserQuestion
 metadata:
   author: mkabumattar
-  version: "1.0.0"
+  requirements: >-
+    Requires bash 4.0+ and `python3` (used by the validator for line/token counts).
+    Generated skills target the open Agent Skills format
+    (https://agentskills.io/specification).
 ---
 
 # Skill Builder

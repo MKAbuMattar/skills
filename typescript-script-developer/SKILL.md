@@ -1,11 +1,33 @@
 ---
 name: typescript-script-developer
-description: Write production-ready TypeScript CLI tools, automation scripts, and batch file processors with strict type-checking — TypeScript 5.x with strict mode tsconfig, ESM, type-safe argument parsing via node:util parseArgs (with discriminated-union argv types), structured stderr logging, typed Error subclasses for distinct failure modes, exhaustiveness checks via 'never', node:fs/promises with branded types where useful, top-level await, graceful SIGINT/SIGTERM handling, and cross-platform support (Linux, macOS, Windows). Run scripts via tsx (default), Bun, or Deno; build for distribution with tsc. Targets Node.js 20 LTS and above plus TypeScript 5.4+. Use this skill whenever the user asks to create a TypeScript / TS / .ts script, typed Node CLI tool, automation, batch processor, or data pipeline — including casual phrasings like 'write a typescript script that ...', 'automate this in ts', 'make me a typed CLI', or 'I need a one-off TS processor'. Also use when reviewing or hardening an existing TypeScript script.
-license: MIT. See LICENSE for full terms.
-compatibility: Node.js 20 LTS or newer, TypeScript 5.4+, on Linux / macOS / Windows. Compatible with Bun 1.x and Deno 2.x via the `node:` import surface.
+version: 1.0.0
+description: |
+  Write production-ready TypeScript CLI tools, automation scripts, and batch file
+  processors with strict type-checking — TypeScript 5.x with strict mode tsconfig, ESM,
+  type-safe argument parsing via node:util parseArgs (with discriminated-union argv
+  types), structured stderr logging, typed Error subclasses for distinct failure modes,
+  exhaustiveness checks via 'never', node:fs/promises with branded types where useful,
+  top-level await, graceful SIGINT/SIGTERM handling, and cross-platform support (Linux,
+  macOS, Windows). Run scripts via tsx (default), Bun, or Deno; build for distribution
+  with tsc. Targets Node.js 20 LTS and above plus TypeScript 5.4+. Use this skill whenever
+  the user asks to create a TypeScript / TS / .ts script, typed Node CLI tool, automation,
+  batch processor, or data pipeline — including casual phrasings like 'write a typescript
+  script that ...', 'automate this in ts', 'make me a typed CLI', or 'I need a one-off TS
+  processor'. Also use when reviewing or hardening an existing TypeScript script.
+license: MIT
+compatibility: claude-code opencode
+allowed-tools:
+  - Read
+  - Write
+  - Edit
+  - Grep
+  - Glob
+  - Bash
 metadata:
   author: MKAbuMattar
-  version: "1.0.0"
+  requirements: >-
+    Node.js 20 LTS or newer, TypeScript 5.4+, on Linux / macOS / Windows. Compatible with
+    Bun 1.x and Deno 2.x via the `node:` import surface.
 ---
 
 # TypeScript Script Developer

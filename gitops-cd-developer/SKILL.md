@@ -1,11 +1,34 @@
 ---
 name: gitops-cd-developer
-description: Author production GitOps continuous-delivery setups — the App-of-Apps pattern (ArgoCD or Flux) where a root Application spawns N child Applications that auto-sync, self-heal, and prune; reusable shareable Helm charts with multi-runtime defaults (Node.js / PHP / Java / static), HPA, probes, init containers, ingress, HTTPRoute; multi-environment values layout (dev / staging / prod, multi-instance, multi-region); and progressive deployment strategies (RollingUpdate / Recreate / blue-green / canary). Use this skill whenever the user wants to set up GitOps CD, design an App-of-Apps tree, build a sharable Helm chart, structure values.yaml across environments / instances / regions, choose a rollout strategy, configure ArgoCD sync waves and self-heal, package + push a chart to an OCI registry, or hits you with phrases like "set up ArgoCD", "app-of-apps", "GitOps for k8s", "sharable Helm chart", "multi-tenant chart", "canary deploy", "rollout strategy", "progressive delivery", or "deploy to multiple envs".
-license: MIT. See LICENSE for full terms.
-compatibility: ArgoCD 2.10+ (default target) — patterns also map to Flux 2 with `Kustomization` + `HelmRelease`. Helm 3.14+. Kubernetes 1.27+. Optional - Argo Rollouts for canary / blue-green; Gateway API for HTTPRoute; OCI-capable registry for chart distribution.
+version: 1.0.0
+description: |
+  Author production GitOps continuous-delivery setups — the App-of-Apps pattern (ArgoCD or
+  Flux) where a root Application spawns N child Applications that auto-sync, self-heal,
+  and prune; reusable shareable Helm charts with multi-runtime defaults (Node.js / PHP /
+  Java / static), HPA, probes, init containers, ingress, HTTPRoute; multi-environment
+  values layout (dev / staging / prod, multi-instance, multi-region); and progressive
+  deployment strategies (RollingUpdate / Recreate / blue-green / canary). Use this skill
+  whenever the user wants to set up GitOps CD, design an App-of-Apps tree, build a
+  sharable Helm chart, structure values.yaml across environments / instances / regions,
+  choose a rollout strategy, configure ArgoCD sync waves and self-heal, package + push a
+  chart to an OCI registry, or hits you with phrases like "set up ArgoCD", "app-of-apps",
+  "GitOps for k8s", "sharable Helm chart", "multi-tenant chart", "canary deploy", "rollout
+  strategy", "progressive delivery", or "deploy to multiple envs".
+license: MIT
+compatibility: claude-code opencode
+allowed-tools:
+  - Read
+  - Write
+  - Edit
+  - Grep
+  - Glob
+  - Bash
 metadata:
   author: mkabumattar
-  version: "1.0.0"
+  requirements: >-
+    ArgoCD 2.10+ (default target) — patterns also map to Flux 2 with `Kustomization` +
+    `HelmRelease`. Helm 3.14+. Kubernetes 1.27+. Optional - Argo Rollouts for canary /
+    blue-green; Gateway API for HTTPRoute; OCI-capable registry for chart distribution.
 ---
 
 # GitOps CD Developer
