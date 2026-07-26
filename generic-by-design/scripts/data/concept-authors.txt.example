@@ -1,0 +1,7 @@
+# Surnames of authors whose concepts you cite, where "<author>'s <concept>"
+# phrasing would fingerprint the source rather than explain the idea.
+#
+# Copy to concept-authors.txt and add the names you actually cite. Masking
+# means describing the concept, not dropping the credit where credit is due.
+ExampleAuthor
+AnotherTheorist

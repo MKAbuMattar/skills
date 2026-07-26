@@ -1,11 +1,33 @@
 ---
 name: javascript-script-developer
-description: Write production-ready Node.js CLI tools, automation scripts, and batch file processors in modern JavaScript — ESM by default, argument parsing via the built-in node:util parseArgs (no yargs/commander unless complexity demands it), structured logging via console.error or a logger (never console.log for diagnostics), node:fs/promises for filesystem work, specific Error subclasses for distinct failure modes, top-level await, graceful SIGINT/SIGTERM handling, and cross-platform support (Linux, macOS, Windows). Targets Node.js 20 LTS and above; mentions Bun and Deno as alternative runtimes when relevant. Use this skill whenever the user asks to create a JavaScript / Node script, .js or .mjs utility, npm CLI tool, automation, batch processor, or data pipeline — including casual phrasings like 'write a node script that ...', 'automate this in JS', 'make me a small CLI', or 'I need a one-off processor'. Also use when reviewing or hardening an existing JavaScript script.
-license: MIT. See LICENSE for full terms.
-compatibility: Node.js 20 LTS or newer on Linux, macOS, or Windows. Compatible with Bun 1.x and Deno 2.x via the `node:` import surface.
+version: 1.0.0
+description: |
+  Write production-ready Node.js CLI tools, automation scripts, and batch file processors
+  in modern JavaScript — ESM by default, argument parsing via the built-in node:util
+  parseArgs (no yargs/commander unless complexity demands it), structured logging via
+  console.error or a logger (never console.log for diagnostics), node:fs/promises for
+  filesystem work, specific Error subclasses for distinct failure modes, top-level await,
+  graceful SIGINT/SIGTERM handling, and cross-platform support (Linux, macOS, Windows).
+  Targets Node.js 20 LTS and above; mentions Bun and Deno as alternative runtimes when
+  relevant. Use this skill whenever the user asks to create a JavaScript / Node script,
+  .js or .mjs utility, npm CLI tool, automation, batch processor, or data pipeline —
+  including casual phrasings like 'write a node script that ...', 'automate this in JS',
+  'make me a small CLI', or 'I need a one-off processor'. Also use when reviewing or
+  hardening an existing JavaScript script.
+license: MIT
+compatibility: claude-code opencode
+allowed-tools:
+  - Read
+  - Write
+  - Edit
+  - Grep
+  - Glob
+  - Bash
 metadata:
   author: MKAbuMattar
-  version: "1.0.0"
+  requirements: >-
+    Node.js 20 LTS or newer on Linux, macOS, or Windows. Compatible with Bun 1.x and Deno
+    2.x via the `node:` import surface.
 ---
 
 # JavaScript Script Developer

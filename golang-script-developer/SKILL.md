@@ -1,11 +1,33 @@
 ---
 name: golang-script-developer
-description: Write production-ready Go CLI tools, automation programs, and batch file processors with idiomatic Go patterns — Go modules layout, the standard library flag package by default (or cobra/urfave-cli for complex CLIs), structured logging via log/slog (Go 1.21+), error wrapping with fmt.Errorf %w plus errors.Is/errors.As, context.Context for cancellation and timeouts, signal.NotifyContext for graceful SIGINT/SIGTERM, distinct exit codes per failure mode, embedded assets via //go:embed, race-detector-clean concurrency with errgroup, and cross-platform / cross-compile support (GOOS/GOARCH) for Linux, macOS, Windows. Targets Go 1.22 and above. Use this skill whenever the user asks to create a Go / Golang script, .go program, single-binary CLI tool, automation, batch processor, or data pipeline — including casual phrasings like 'write a go program that ...', 'automate this in golang', 'make me a go CLI', or 'I need a single-binary tool'. Also use when reviewing or hardening an existing Go program.
-license: MIT. See LICENSE for full terms.
-compatibility: Go 1.22 or newer on Linux, macOS, or Windows. Cross-compiles to any GOOS/GOARCH the toolchain supports.
+version: 1.0.0
+description: |
+  Write production-ready Go CLI tools, automation programs, and batch file processors with
+  idiomatic Go patterns — Go modules layout, the standard library flag package by default
+  (or cobra/urfave-cli for complex CLIs), structured logging via log/slog (Go 1.21+),
+  error wrapping with fmt.Errorf %w plus errors.Is/errors.As, context.Context for
+  cancellation and timeouts, signal.NotifyContext for graceful SIGINT/SIGTERM, distinct
+  exit codes per failure mode, embedded assets via //go:embed, race-detector-clean
+  concurrency with errgroup, and cross-platform / cross-compile support (GOOS/GOARCH) for
+  Linux, macOS, Windows. Targets Go 1.22 and above. Use this skill whenever the user asks
+  to create a Go / Golang script, .go program, single-binary CLI tool, automation, batch
+  processor, or data pipeline — including casual phrasings like 'write a go program that
+  ...', 'automate this in golang', 'make me a go CLI', or 'I need a single-binary tool'.
+  Also use when reviewing or hardening an existing Go program.
+license: MIT
+compatibility: claude-code opencode
+allowed-tools:
+  - Read
+  - Write
+  - Edit
+  - Grep
+  - Glob
+  - Bash
 metadata:
   author: MKAbuMattar
-  version: "1.0.0"
+  requirements: >-
+    Go 1.22 or newer on Linux, macOS, or Windows. Cross-compiles to any GOOS/GOARCH the
+    toolchain supports.
 ---
 
 # Go Script Developer

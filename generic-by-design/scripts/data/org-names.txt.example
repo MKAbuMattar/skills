@@ -1,0 +1,7 @@
+# Your organization, product codenames, team names, and internal project
+# names. These are the highest-severity leaks -- always mask them.
+#
+# Copy to org-names.txt and fill in your own. Synthetic placeholders below.
+AcmeCorp
+ProjectBluebird
+InternalPlatformTeam

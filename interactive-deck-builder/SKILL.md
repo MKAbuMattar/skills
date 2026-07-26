@@ -1,10 +1,30 @@
 ---
 name: interactive-deck-builder
-description: Build interactive HTML presentations on any topic — Three.js scenes per concept, dark theme with section accent colors, modal CLI / REPL playback simulator, optional live-data integration that bakes real numbers from any source (CSV / JSON / API / SQL / kubectl / file scanner / spreadsheet), fullscreen-scene toggle, keyboard navigation, build-step framework, and auto-generated speaker guide. Topic-agnostic — works for sales pitches, conference talks, classroom lectures, product demos, scientific visualizations, story telling, training material. Use whenever the user asks to create an interactive HTML deck, slide framework with Three.js scenes, browser presentation with games / animations / live-data tiles, or says things like 'build me an interactive deck', 'make a fancy presentation', 'add a 3D animation to my slides', 'browser presentation with games'. Pairs with separate skills for Three.js fundamentals, presentation content, slide design, and outline / pitch-deck structure.
-license: MIT. See LICENSE for full terms.
+version: 2.0.0
+description: |
+  Build interactive HTML presentations on any topic — Three.js scenes per concept, dark
+  theme with section accent colors, modal CLI / REPL playback simulator, optional live-
+  data integration that bakes real numbers from any source (CSV / JSON / API / SQL /
+  kubectl / file scanner / spreadsheet), fullscreen-scene toggle, keyboard navigation,
+  build-step framework, and auto-generated speaker guide. Topic-agnostic — works for sales
+  pitches, conference talks, classroom lectures, product demos, scientific visualizations,
+  story telling, training material. Use whenever the user asks to create an interactive
+  HTML deck, slide framework with Three.js scenes, browser presentation with games /
+  animations / live-data tiles, or says things like 'build me an interactive deck', 'make
+  a fancy presentation', 'add a 3D animation to my slides', 'browser presentation with
+  games'. Pairs with separate skills for Three.js fundamentals, presentation content,
+  slide design, and outline / pitch-deck structure.
+license: MIT
+compatibility: claude-code opencode
+allowed-tools:
+  - Read
+  - Write
+  - Edit
+  - Grep
+  - Glob
+  - Bash
 metadata:
   author: MKAbuMattar
-  version: "2.0.0"
 ---
 
 # Interactive Deck Builder

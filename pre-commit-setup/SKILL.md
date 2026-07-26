@@ -1,10 +1,28 @@
 ---
 name: pre-commit-setup
-description: Set up cross-language pre-commit hooks for any git repository — auto-formatting, linting, type-checking, secret scanning, large-file detection, and Conventional Commit message checks. Detects which languages the repo uses (Node.js / TypeScript, Python, PHP, Java, Go, Rust, Ruby, Shell, generic) and wires the right hooks via the universal pre-commit framework, with an optional Husky + lint-staged + Prettier track for pure-Node repos. Use whenever the user wants to add pre-commit hooks, set up husky, install pre-commit, configure lint-staged, run formatting/linting/typecheck/tests on commit, scan for secrets at commit time, enforce conventional commits, or hits you with phrases like 'set up pre-commit', 'add husky', 'wire up commit hooks', 'block secrets at commit', 'make my repo lint on commit', or 'configure git hooks'.
-license: MIT. See LICENSE for full terms.
+version: 1.0.0
+description: |
+  Set up cross-language pre-commit hooks for any git repository — auto-formatting,
+  linting, type-checking, secret scanning, large-file detection, and Conventional Commit
+  message checks. Detects which languages the repo uses (Node.js / TypeScript, Python,
+  PHP, Java, Go, Rust, Ruby, Shell, generic) and wires the right hooks via the universal
+  pre-commit framework, with an optional Husky + lint-staged + Prettier track for pure-
+  Node repos. Use whenever the user wants to add pre-commit hooks, set up husky, install
+  pre-commit, configure lint-staged, run formatting/linting/typecheck/tests on commit,
+  scan for secrets at commit time, enforce conventional commits, or hits you with phrases
+  like 'set up pre-commit', 'add husky', 'wire up commit hooks', 'block secrets at
+  commit', 'make my repo lint on commit', or 'configure git hooks'.
+license: MIT
+compatibility: claude-code opencode
+allowed-tools:
+  - Read
+  - Write
+  - Edit
+  - Grep
+  - Glob
+  - Bash
 metadata:
   author: MKAbuMattar
-  version: "1.0.0"
 ---
 
 # Pre-commit setup

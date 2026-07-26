@@ -1,10 +1,24 @@
 ---
 name: deep-discovery
-description: Run a rigorous 100-question self-interrogation that exhaustively stress-tests an idea, design, architecture, plan, strategy, product, business idea, trading system, patch, or skill/plugin proposal before committing. Use whenever the user asks for deep discovery, idea interrogation, brainstorming, hole-poking, weakness finding, pre-commitment review, architecture stress-test, plan vetting, 100-question dive, or hits you with phrases like 'poke holes in this', 'stress test this design', 'find the weaknesses', 'is this idea any good', 'before I commit, vet this', or 'do a deep audit'.
-license: MIT. See LICENSE for full terms.
+version: 1.0.0
+description: |
+  Run a rigorous 100-question self-interrogation that exhaustively stress-tests an idea,
+  design, architecture, plan, strategy, product, business idea, trading system, patch, or
+  skill/plugin proposal before committing. Use whenever the user asks for deep discovery,
+  idea interrogation, brainstorming, hole-poking, weakness finding, pre-commitment review,
+  architecture stress-test, plan vetting, 100-question dive, or hits you with phrases like
+  'poke holes in this', 'stress test this design', 'find the weaknesses', 'is this idea
+  any good', 'before I commit, vet this', or 'do a deep audit'.
+license: MIT
+compatibility: claude-code opencode
+allowed-tools:
+  - Read
+  - Write
+  - Grep
+  - Glob
+  - AskUserQuestion
 metadata:
   author: MKAbuMattar
-  version: "1.0.0"
 ---
 
 # Deep Discovery
