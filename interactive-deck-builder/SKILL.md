@@ -3,8 +3,8 @@ name: interactive-deck-builder
 version: 2.0.0
 description: |
   Build interactive HTML presentations on any topic — Three.js scenes per concept, dark
-  theme with section accent colors, modal CLI / REPL playback simulator, optional live-
-  data integration that bakes real numbers from any source (CSV / JSON / API / SQL /
+  theme with section accent colors, modal CLI / REPL playback simulator, optional
+  live-data integration that bakes real numbers from any source (CSV / JSON / API / SQL /
   kubectl / file scanner / spreadsheet), fullscreen-scene toggle, keyboard navigation,
   build-step framework, and auto-generated speaker guide. Topic-agnostic — works for sales
   pitches, conference talks, classroom lectures, product demos, scientific visualizations,

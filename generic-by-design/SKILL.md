@@ -5,14 +5,14 @@ description: |
   Scrub a skill, template, README, or code repo for organization-specific fingerprints —
   internal cloud regions, branded SaaS products asserted as the user's stack, proprietary
   cloud-service abbreviations, hardcoded vendor URLs, source-skill author attributions,
-  concept-author attributions, org / company names, internal filesystem paths, stack-
-  specific assertions ('our setup uses X'), and hardcoded scale fingerprints — and replace
-  each with a generic placeholder, role name, or multi-option illustrative list. Use
-  whenever the user says 'generic-by-design okay', 'scrub the proprietary refs', 'mask the
-  org leaks', 'make this generic', 'check for fingerprints', 'anonymize this template', or
-  any phrasing about turning org-specific content into reusable artifacts. Ships a
-  configurable fingerprint scanner (wordlists in scripts/data/), a pattern catalog, a
-  decision matrix, placeholder conventions, and synthetic worked examples.
+  concept-author attributions, org / company names, internal filesystem paths,
+  stack-specific assertions ('our setup uses X'), and hardcoded scale fingerprints — and
+  replace each with a generic placeholder, role name, or multi-option illustrative list.
+  Use whenever the user says 'generic-by-design okay', 'scrub the proprietary refs', 'mask
+  the org leaks', 'make this generic', 'check for fingerprints', 'anonymize this
+  template', or any phrasing about turning org-specific content into reusable artifacts.
+  Ships a configurable fingerprint scanner (wordlists in scripts/data/), a pattern
+  catalog, a decision matrix, placeholder conventions, and synthetic worked examples.
 license: MIT
 compatibility: claude-code opencode
 allowed-tools:

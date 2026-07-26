@@ -6,9 +6,10 @@ description: |
   reshaping any UI (web pages, dashboards, apps, decks, landing pages) to make it look
   intentional and human-designed instead of templated. Detects and fixes patterns
   including: the purple-gradient hero, glassmorphism overload, sparkle/emoji iconography,
-  generic bento grids, cookie-cutter feature cards, fake depth via shadow stacking, hover-
-  lift cards, colored left-border stripes, the universal fade-up entrance, centered-
-  everything layouts, token/variant soup, and default-font/default-palette syndrome.
+  generic bento grids, cookie-cutter feature cards, fake depth via shadow stacking,
+  hover-lift cards, colored left-border stripes, the universal fade-up entrance,
+  centered-everything layouts, token/variant soup, and default-font/default-palette
+  syndrome.
 license: MIT
 compatibility: claude-code opencode
 allowed-tools:

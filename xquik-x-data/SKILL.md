@@ -16,8 +16,8 @@ allowed-tools:
 metadata:
   author: xquik
   requirements: >-
-    Network access, plus an Xquik API key or a configured Xquik MCP connection. Third-party
-    service: usage is subject to Xquik's own terms, pricing, and rate limits.
+    Network access, plus an Xquik API key or a configured Xquik MCP connection.
+    Third-party
 ---
 
 # Xquik X Data
