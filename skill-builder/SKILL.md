@@ -22,7 +22,7 @@ allowed-tools:
   - Bash
   - AskUserQuestion
 metadata:
-  author: mkabumattar
+  author: MKAbuMattar
   requirements: >-
     Requires bash 4.0+ and `python3` (used by the validator for line/token counts).
     Generated skills target the open Agent Skills format

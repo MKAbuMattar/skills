@@ -144,6 +144,16 @@ Tools for building more skills.
   npx skills@latest add MKAbuMattar/skills/ui-deslop
   ```
 
+## Data & APIs
+
+Third-party service integrations. These depend on an external provider — check its terms, pricing, and rate limits before relying on one.
+
+- **xquik-x-data** — Plan and run X/Twitter data workflows through [Xquik](https://xquik.com): post search, user lookup, timeline review, monitors, webhook delivery, and MCP-based agent access. Picks the smallest surface that fits the task (REST for direct calls, webhooks for delivery, MCP for agent tool access), resolves identifiers before fetching, and plans retry / rate-limit / pagination / export handling before a batch run. Ships safety rules that matter for a scraping-adjacent tool: never store API keys or account sign-in material, never claim access to private posts, and never fabricate endpoint names, response fields, pricing, or service limits — if the public docs don't cover it, say so and propose the closest documented option. Contributed and maintained by Xquik.
+
+  ```
+  npx skills@latest add MKAbuMattar/skills/xquik-x-data
+  ```
+
 ## Memory
 
 - **autodream** — Harvest replayable know-how from a working session into file-based memory, then consolidate the store so it stays honest. **Orient** (grep before writing, so you update instead of duplicating) → **Harvest** (procedures with their verification step, traps written symptom-first, decisions with the rejected alternative, user corrections) → **Consolidate** (five passes: contradiction, supersession, duplication, staleness, hygiene). The half that earns its keep is the **verification discipline**: a memory asserting a file or flag exists is a hypothesis, so check it — and note that a negative grep means "wrong target" as often as "claim is false". Includes mandatory credential and index-integrity gates, plus a `PreCompact` hook recipe for firing it automatically while the transcript is still in context.
@@ -180,6 +190,7 @@ ln -s "$PWD/skills/terraform-module-developer" ~/.claude/skills/
 ln -s "$PWD/skills/interactive-deck-builder" ~/.claude/skills/
 ln -s "$PWD/skills/ui-deslop"                 ~/.claude/skills/
 ln -s "$PWD/skills/autodream"                 ~/.claude/skills/
+ln -s "$PWD/skills/xquik-x-data"              ~/.claude/skills/
 ```
 
 For other clients, see each tool's skill discovery path in the [client showcase](https://agentskills.io/clients).

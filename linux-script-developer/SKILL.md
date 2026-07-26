@@ -19,7 +19,7 @@ allowed-tools:
   - Glob
   - Bash
 metadata:
-  author: mkabumattar
+  author: MKAbuMattar
   requirements: >-
     Bash 4.0+ on Linux, macOS, or Windows (Git Bash, WSL, MSYS2). Generated scripts target
     the same range.

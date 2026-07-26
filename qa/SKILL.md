@@ -22,7 +22,7 @@ allowed-tools:
   - Agent
   - AskUserQuestion
 metadata:
-  author: mkabumattar
+  author: MKAbuMattar
   requirements: >-
     Requires `gh` CLI authenticated for the target repo. Designed for Claude Code (or any
     agent that supports a background `Explore` subagent).

@@ -23,7 +23,7 @@ allowed-tools:
   - Glob
   - Bash
 metadata:
-  author: mkabumattar
+  author: MKAbuMattar
   requirements: >-
     GNU Make 3.81+ on Linux, macOS, or Windows (WSL/MSYS2/Git Bash). Generated Makefiles
     target the same range and assume `bash` is available — always set `SHELL := /bin/bash`
