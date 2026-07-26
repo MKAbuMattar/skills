@@ -73,7 +73,11 @@ extract_frontmatter() {
 }
 
 extract_body() {
-    awk '/^---[[:space:]]*$/ { c++; next } c==2 { print }' "$1"
+    # Only the first two `---` fences delimit frontmatter. Everything after the
+    # second one is body, including any `---` it contains (horizontal rules,
+    # nested frontmatter inside fenced examples). Counting every fence would
+    # truncate the body at the first such line and under-report its size.
+    awk '/^---[[:space:]]*$/ && c<2 { c++; next } c>=2 { print }' "$1"
 }
 
 # Pull a top-level scalar value. Supports plain `key: value`, quoted strings,

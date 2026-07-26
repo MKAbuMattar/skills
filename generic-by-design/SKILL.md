@@ -1,10 +1,29 @@
 ---
 name: generic-by-design
-description: Scrub a skill, template, README, or code repo for organization-specific fingerprints — internal cloud regions, branded SaaS products asserted as the user's stack, proprietary cloud-service abbreviations, hardcoded vendor URLs, source-skill author attributions, concept-author attributions, org / company names, internal filesystem paths, stack-specific assertions ('our setup uses X'), and hardcoded scale fingerprints — and replace each with a generic placeholder, role name, or multi-option illustrative list. Use whenever the user says 'generic-by-design okay', 'scrub the proprietary refs', 'mask the org leaks', 'make this generic', 'check for fingerprints', 'anonymize this template', or any phrasing about turning org-specific content into reusable artifacts. Ships a configurable fingerprint scanner (wordlists in scripts/data/), a pattern catalog, a decision matrix, placeholder conventions, and synthetic worked examples.
-license: MIT. See LICENSE for full terms.
+version: 1.0.0
+description: |
+  Scrub a skill, template, README, or code repo for organization-specific fingerprints —
+  internal cloud regions, branded SaaS products asserted as the user's stack, proprietary
+  cloud-service abbreviations, hardcoded vendor URLs, source-skill author attributions,
+  concept-author attributions, org / company names, internal filesystem paths, stack-
+  specific assertions ('our setup uses X'), and hardcoded scale fingerprints — and replace
+  each with a generic placeholder, role name, or multi-option illustrative list. Use
+  whenever the user says 'generic-by-design okay', 'scrub the proprietary refs', 'mask the
+  org leaks', 'make this generic', 'check for fingerprints', 'anonymize this template', or
+  any phrasing about turning org-specific content into reusable artifacts. Ships a
+  configurable fingerprint scanner (wordlists in scripts/data/), a pattern catalog, a
+  decision matrix, placeholder conventions, and synthetic worked examples.
+license: MIT
+compatibility: claude-code opencode
+allowed-tools:
+  - Read
+  - Write
+  - Edit
+  - Grep
+  - Glob
+  - Bash
 metadata:
   author: MKAbuMattar
-  version: "1.0.0"
 ---
 
 # Generic by Design
@@ -58,13 +77,19 @@ The patterns the scanner catches and the agent reasons about. See `references/pa
 
 ## Customizing the scanner
 
-Each wordlist in `scripts/data/` is a plain-text file, one pattern per line, `#` for comments. Add or remove entries to fit your repo:
+Each wordlist is a plain-text file, one pattern per line, `#` for comments. Every category ships a committed `*.txt.example` template with synthetic placeholders; copy it to the matching `.txt` and edit. See [`scripts/data/README.md`](scripts/data/README.md).
 
-- `scripts/data/vendor-saas.txt` — branded SaaS products (payments, SMS, CDN, ingress, observability, …).
-- `scripts/data/cloud-abbreviations.txt` — 2-3-letter cloud service codes that are vendor-specific.
-- `scripts/data/source-authors.txt` — usernames / handles you've forked from. Initially empty; fill in your own.
-- `scripts/data/concept-authors.txt` — book-author surnames whose work you cite.
-- `scripts/data/org-names.txt` — your org / internal codenames. Initially empty; fill in your own.
+```bash
+cd scripts/data && for f in *.txt.example; do cp -n "$f" "${f%.example}"; done
+```
+
+- `vendor-saas.txt` — branded SaaS products (payments, SMS, CDN, ingress, observability, …).
+- `cloud-abbreviations.txt` — vendor-specific cloud service codes.
+- `source-authors.txt` — usernames / handles you've forked from.
+- `concept-authors.txt` — book-author surnames whose work you cite.
+- `org-names.txt` — your org / internal codenames.
+
+The populated `.txt` files are gitignored — they name the very orgs you are masking. **Five of the ten categories are wordlist-driven, so with no wordlists the scanner reports them as `skipped` and withholds the clean verdict** rather than printing a false all-clear.
 
 The scanner also uses structural regexes (region-shape, URL-shape, internal-path-shape) that don't need any wordlist.
 
@@ -76,7 +101,7 @@ The scanner also uses structural regexes (region-shape, URL-shape, internal-path
 - `references/edge-cases.md` — concept-author attribution rule, industry-standard names that stay, self-referential cases, hardcoded-numbers nuance, region-name asymmetry, comments / docstrings, git history (out of scope), test fixtures, visual assets (scanner can't catch).
 - `assets/examples/before-after.md` — synthetic worked examples (Acme + fictional vendor names) demonstrating each leak shape and its fix.
 - `scripts/scan-fingerprints.sh` — wordlist + structural regex scanner with line-numbered output, color, and exit code 1 when leaks are found.
-- `scripts/data/*.txt` — tool-data wordlists; edit to fit your repo's history and stack.
+- `scripts/data/*.txt.example` — committed wordlist templates; copy to `*.txt` and edit for your repo.
 
 ## Top gotchas (always inline — do not skip)
 

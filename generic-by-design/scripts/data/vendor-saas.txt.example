@@ -1,0 +1,11 @@
+# Branded SaaS products asserted as "the stack" (payments, SMS, CDN, ingress,
+# observability, ...). One per line; `#` starts a comment.
+#
+# Copy to vendor-saas.txt and replace these synthetic placeholders with the
+# real product names your repo leaks. Entries are matched case-insensitively
+# on word boundaries, so keep them specific -- a two-letter entry will match
+# far more than you intend.
+Cumulus
+FrontEdge
+Bastion
+PageWatch

@@ -50,26 +50,39 @@ if [[ ! -d "$DATA_DIR" ]]; then
   exit 2
 fi
 
-# Build the find expression
-if [[ -d "$TARGET" ]]; then
-  FIND_CMD=(find "$TARGET" -type f
-    -not -path '*/.git/*'
-    -not -path '*/node_modules/*'
-    -not -path '*/.terraform/*'
-    -not -path '*/dist/*'
-    -not -path '*/build/*'
-    -not -path '*/.next/*'
-    -not -path '*/scripts/data/*'
-    -not -name '*.lock'
-    -not -name '*.lockb'
-    -not -name 'package-lock.json'
-    -not -name 'pnpm-lock.yaml'
-    -not -name 'go.sum')
-else
-  FIND_CMD=(echo "$TARGET")
-fi
+# Emit the files to scan, NUL-separated, for `xargs -0`.
+#
+# A single file must be emitted with the same NUL framing as `find -print0`.
+# Echoing the path instead produced newline-separated text that `xargs -0` read
+# as one malformed filename, so every single-file scan silently found nothing
+# and reported clean -- a false all-clear from a leak detector.
+list_targets() {
+  if [[ -d "$TARGET" ]]; then
+    find "$TARGET" -type f \
+      -not -path '*/.git/*' \
+      -not -path '*/node_modules/*' \
+      -not -path '*/.terraform/*' \
+      -not -path '*/dist/*' \
+      -not -path '*/build/*' \
+      -not -path '*/.next/*' \
+      -not -path '*/scripts/data/*' \
+      -not -name '*.lock' \
+      -not -name '*.lockb' \
+      -not -name 'package-lock.json' \
+      -not -name 'pnpm-lock.yaml' \
+      -not -name 'go.sum' \
+      -print0
+  else
+    printf '%s\0' "$TARGET"
+  fi
+}
 
 total_hits=0
+# Keep in sync with the scan_* calls below; the summary reports "N of $TOTAL_CATEGORIES".
+TOTAL_CATEGORIES=10
+# Categories that could not run because their wordlist is absent or empty.
+# Tracked so a "clean" verdict can never be reported for a partial scan.
+skipped_categories=()
 
 # Convert a wordlist file into a single grep alternation, ignoring blanks / comments.
 wordlist_to_alternation() {
@@ -103,7 +116,7 @@ report_hits() {
 scan_regex() {
   local label="$1" pattern="$2" hint="$3"
   local hits
-  hits=$("${FIND_CMD[@]}" -print0 2>/dev/null \
+  hits=$(list_targets 2>/dev/null \
     | xargs -0 grep -InE "$pattern" 2>/dev/null \
     || true)
   report_hits "$label" "$hits" "$hint"
@@ -113,7 +126,13 @@ scan_regex() {
 scan_wordlist() {
   local label="$1" wordlist="$2" hint="$3" word_boundary="${4:-yes}"
   local alt
-  alt="$(wordlist_to_alternation "$wordlist")" || return 0
+  if ! alt="$(wordlist_to_alternation "$wordlist")"; then
+    # Wordlists are user-supplied, so an absent one is expected on a fresh
+    # clone. Silently returning would let a partial scan print "clean" -- the
+    # one failure mode this tool must never have. Record and surface it.
+    skipped_categories+=("${label%% (*} [$(basename "$wordlist")]")
+    return 0
+  fi
   local pattern
   if [[ "$word_boundary" == "yes" ]]; then
     pattern="\\b(${alt})\\b"
@@ -121,7 +140,7 @@ scan_wordlist() {
     pattern="(${alt})"
   fi
   local hits
-  hits=$("${FIND_CMD[@]}" -print0 2>/dev/null \
+  hits=$(list_targets 2>/dev/null \
     | xargs -0 grep -InE "$pattern" 2>/dev/null \
     || true)
   report_hits "$label" "$hits" "$hint"
@@ -196,10 +215,26 @@ scan_regex \
   "Real-looking specific numbers leak the user's actual cluster shape. Drop or use round placeholders."
 
 # Summary
+if [[ "${#skipped_categories[@]}" -gt 0 && "$QUIET" != "--quiet" ]]; then
+  echo
+  echo "${YELLOW}── skipped ${#skipped_categories[@]} of ${TOTAL_CATEGORIES} categories (no wordlist)${NC}"
+  printf '   %s\n' "${skipped_categories[@]}"
+  echo "${BLUE}   These categories did NOT run. Populate the wordlists to enable them:${NC}"
+  echo "${BLUE}   cp scripts/data/<name>.txt.example scripts/data/<name>.txt${NC}"
+fi
+
 echo
 echo "${BLUE}════════════════════════════════════════════${NC}"
 if [[ "$total_hits" -eq 0 ]]; then
-  echo "${GREEN}✓ no fingerprint patterns detected${NC}"
+  if [[ "${#skipped_categories[@]}" -gt 0 ]]; then
+    # Partial scan: structural checks passed but wordlist categories never ran.
+    # Reporting this as clean would be a false all-clear before publishing.
+    echo "${YELLOW}⚠ no hits in the $((TOTAL_CATEGORIES - ${#skipped_categories[@]})) categories that ran${NC}"
+    echo "${YELLOW}  ${#skipped_categories[@]} category/categories skipped — this is NOT a clean bill of health${NC}"
+    echo "${BLUE}════════════════════════════════════════════${NC}"
+    exit 0
+  fi
+  echo "${GREEN}✓ no fingerprint patterns detected (all 10 categories ran)${NC}"
   echo "${BLUE}════════════════════════════════════════════${NC}"
   exit 0
 else

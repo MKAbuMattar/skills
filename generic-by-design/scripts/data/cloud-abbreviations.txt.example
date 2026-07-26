@@ -1,0 +1,9 @@
+# Vendor-specific cloud service codes (the 2-4 letter abbreviations that only
+# make sense inside one provider's console).
+#
+# Copy to cloud-abbreviations.txt and list the codes your provider uses.
+# Short entries are high-false-positive: prefer codes of 3+ characters.
+XVS
+CSM
+OBX
+ELM

@@ -1,3 +1,8 @@
+# Populated wordlists are user-specific tool data: they name the very orgs,
+# vendors, and handles a given repo needs masked. Keep them local.
 *
+# Templates and metadata are skill content and must ship.
 !.gitignore
 !.gitkeep
+!*.txt.example
+!README.md
