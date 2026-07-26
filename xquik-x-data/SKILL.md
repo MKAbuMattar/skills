@@ -1,11 +1,23 @@
 ---
 name: xquik-x-data
-description: Plan and run X/Twitter data workflows with Xquik using public REST API, webhooks, and MCP docs. Use this skill when the user needs post search, user lookup, timeline review, monitoring, webhook delivery, or agent access to X/Twitter data through Xquik.
-license: MIT. See LICENSE for full terms.
-compatibility: Any skills-compatible client with network access.
+version: 1.0.0
+description: |
+  Plan and run X/Twitter data workflows with Xquik using public REST API, webhooks, and
+  MCP docs. Use this skill when the user needs post search, user lookup, timeline review,
+  monitoring, webhook delivery, or agent access to X/Twitter data through Xquik.
+license: MIT
+compatibility: claude-code opencode
+allowed-tools:
+  - Read
+  - Write
+  - Bash
+  - WebFetch
+  - AskUserQuestion
 metadata:
   author: xquik
-  version: "1.0.0"
+  requirements: >-
+    Network access, plus an Xquik API key or a configured Xquik MCP connection. Third-party
+    service: usage is subject to Xquik's own terms, pricing, and rate limits.
 ---
 
 # Xquik X Data

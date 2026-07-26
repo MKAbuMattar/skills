@@ -24,7 +24,7 @@ allowed-tools:
   - Glob
   - Bash
 metadata:
-  author: mkabumattar
+  author: MKAbuMattar
   requirements: >-
     ArgoCD 2.10+ (default target) — patterns also map to Flux 2 with `Kustomization` +
     `HelmRelease`. Helm 3.14+. Kubernetes 1.27+. Optional - Argo Rollouts for canary /

@@ -24,7 +24,7 @@ allowed-tools:
   - Agent
   - AskUserQuestion
 metadata:
-  author: mkabumattar
+  author: MKAbuMattar
 ---
 
 # Information Architecture

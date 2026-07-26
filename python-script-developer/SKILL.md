@@ -20,7 +20,7 @@ allowed-tools:
   - Glob
   - Bash
 metadata:
-  author: mkabumattar
+  author: MKAbuMattar
   requirements: >-
     Python 3.9+ on Linux, macOS, or Windows. Generated scripts target the same range.
 ---

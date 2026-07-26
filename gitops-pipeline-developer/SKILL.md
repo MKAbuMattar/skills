@@ -22,7 +22,7 @@ allowed-tools:
   - Glob
   - Bash
 metadata:
-  author: mkabumattar
+  author: MKAbuMattar
   requirements: >-
     Jenkins 2.x with Kubernetes plugin (default target). Patterns also map to GitHub
     Actions, GitLab CI, Drone, and Buildkite. Requires `git`, `bash`, `jq`, and `yq` on

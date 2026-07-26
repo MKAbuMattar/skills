@@ -6,10 +6,9 @@ description: |
   consolidate the whole store — prune superseded entries, merge duplicates, and re-verify
   stale claims against the real repos and cluster. Use this skill at the end of a working
   session, or whenever the user says "autodream", "consolidate memory", "save what we
-  learned", "remember
-  how we did this", "clean up my memory", "what's stale in memory", or asks why a new
-  session did not know something an old session figured out. Also use before a long
-  compaction, or when a recalled memory turns out to contradict reality.
+  learned", "remember how we did this", "clean up my memory", "what's stale in memory", or
+  asks why a new session did not know something an old session figured out. Also use
+  before a long compaction, or when a recalled memory turns out to contradict reality.
 license: MIT
 compatibility: claude-code opencode
 allowed-tools:
