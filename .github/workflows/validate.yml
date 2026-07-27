@@ -1,0 +1,76 @@
+name: validate
+
+on:
+  pull_request:
+  push:
+    branches: [main, develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  skills:
+    name: skills score 100%
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Same script the pre-commit hook runs, so local and CI cannot disagree.
+      - name: Validate every skill
+        run: bash __SCRIPTS__/validate-all.sh
+
+      - name: Check frontmatter contract
+        run: |
+          python3 - <<'PY'
+          import pathlib, sys, yaml
+          REQUIRED = ("name", "version", "description", "license",
+                      "compatibility", "allowed-tools")
+          problems = []
+          for path in sorted(pathlib.Path(".").glob("*/SKILL.md")):
+              name = path.parent.name
+              try:
+                  data = yaml.safe_load(path.read_text().split("---\n")[1])
+              except Exception as exc:
+                  problems.append(f"{name}: frontmatter does not parse ({exc})")
+                  continue
+              for key in REQUIRED:
+                  if not data.get(key):
+                      problems.append(f"{name}: missing '{key}'")
+              if data.get("name") != name:
+                  problems.append(f"{name}: name is {data.get('name')!r}")
+              if not (path.parent / "LICENSE").is_file():
+                  problems.append(f"{name}: no LICENSE")
+              desc = data.get("description") or ""
+              # A line break inside a hyphenated word survives into the literal
+              # block and corrupts a trigger keyword. This shipped once already.
+              if "-\n" in desc:
+                  problems.append(f"{name}: description splits a hyphenated word")
+              if len(" ".join(desc.split())) > 1024:
+                  problems.append(f"{name}: description over 1024 chars")
+          print("\n".join(problems) if problems else "frontmatter contract OK")
+          sys.exit(1 if problems else 0)
+          PY
+
+  fingerprints:
+    name: org fingerprints (advisory)
+    runs-on: ubuntu-latest
+    # Advisory: the scanner cannot distinguish a real leak from a skill that
+    # legitimately names vendors, so this reports without gating the merge.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Enable wordlist categories
+        # The populated wordlists are git-ignored, so without this step 5 of the
+        # 10 categories would not run at all.
+        run: |
+          cd generic-by-design/scripts/data
+          for f in *.txt.example; do cp -n "$f" "${f%.example}"; done
+
+      - name: Scan
+        run: bash generic-by-design/scripts/scan-fingerprints.sh . || true

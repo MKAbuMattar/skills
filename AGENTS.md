@@ -79,17 +79,39 @@ No compiler; validation is one script, and it is the source of truth.
 | `bash skill-builder/scripts/validate-skill.sh ./<skill>` | 14 checks: frontmatter contract, name/folder match, description length + phrasing, LICENSE, body ≤ 200 lines / ≤ 5k tokens, canonical subdirs, referenced files resolve, every `references/*.md` documented. **Aim for 100% before commit.** |
 | `bash skill-builder/scripts/new-skill.sh <name> "<description>"` | Scaffold a spec-compliant skill. |
 | `bash generic-by-design/scripts/scan-fingerprints.sh <path>` | Scan for org-specific leaks before publishing. 5 of its 10 categories need wordlists (`scripts/data/*.txt`, copied from the committed `.example` templates); without them those categories report **skipped** and the clean verdict is withheld. |
+| `bash __SCRIPTS__/validate-all.sh` | **The gate.** Validates every skill and syntax-checks every bundled `.sh`. Exits non-zero if any skill is below 100%. Run this before pushing. |
 | `grep -rnE '(#\|//) ?ponytail:' .` | Deferred-shortcut ledger. |
 
-Validate every skill at once:
-
-```bash
-for d in */; do [ -f "$d/SKILL.md" ] || continue
-  printf '%-30s %s\n' "${d%/}" "$(bash skill-builder/scripts/validate-skill.sh "./$d" 2>&1 | grep -oE 'Score: [0-9]+%')"
-done
-```
-
 Test a change by loading the skill in a client and running a real task, not by any build step.
+
+## Automation
+
+Both entry points call the same `__SCRIPTS__/validate-all.sh`, so a local pass and a
+green CI run cannot disagree.
+
+- **CI** — `.github/workflows/validate.yml` runs on every pull request and on pushes to
+  `main` / `develop`. The `skills` job is blocking: it runs the gate, then checks the
+  frontmatter contract (required keys, `name` matches directory, LICENSE present,
+  description under 1024 chars and free of hyphenated words split across lines). The
+  `fingerprints` job is advisory and never blocks a merge.
+- **Local hooks** — `.pre-commit-config.yaml`. Install with:
+
+  ```bash
+  pip install pre-commit
+  pre-commit install --hook-type pre-commit --hook-type commit-msg
+  ```
+
+  The second `--hook-type` is not optional. Without it the Conventional Commits check is
+  installed but never runs, which looks identical to passing.
+
+Two deliberate choices worth knowing before changing them:
+
+- **The fingerprint scan is advisory, in both places.** The scanner cannot tell a real
+  leak from a skill that legitimately names vendors, and `generic-by-design`'s own
+  documentation is full of the latter. A gate that cries wolf trains people to reach for
+  `--no-verify`, which costs more than the check is worth.
+- **Conventional Commits are enforced with commitizen, not commitlint.** commitlint is
+  Node-based, and this repo deliberately ships no package manifest.
 
 ## Conventions
 

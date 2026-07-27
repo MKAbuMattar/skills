@@ -1,0 +1,74 @@
+# Pre-commit hooks for the skills collection.
+#
+#   pip install pre-commit          (or: pipx install pre-commit)
+#   pre-commit install --hook-type pre-commit --hook-type commit-msg
+#
+# The commit-msg hook type is not installed by default, so without that second
+# flag the Conventional Commits check silently never runs.
+#
+# Run against everything once after installing:
+#   pre-commit run --all-files
+
+repos:
+  # Universal hygiene.
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: mixed-line-ending
+        args: [--fix=lf]
+      - id: check-merge-conflict
+      - id: check-case-conflict
+      - id: check-added-large-files
+        args: ["--maxkb=500"]
+      - id: check-json
+      - id: check-yaml
+        args: [--unsafe]
+      - id: check-executables-have-shebangs
+      - id: detect-private-key
+
+  # Secrets. A skill is published verbatim, so a leaked key ships with it.
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.18.4
+    hooks:
+      - id: gitleaks
+
+  # Conventional Commits. commitizen rather than commitlint: commitlint is
+  # Node-based and this repo deliberately has no package manifest.
+  - repo: https://github.com/commitizen-tools/commitizen
+    rev: v3.29.1
+    hooks:
+      - id: commitizen
+        stages: [commit-msg]
+
+  - repo: local
+    hooks:
+      # The contract in AGENTS.md says every skill scores 100%. Nothing enforced
+      # that until now, which is how a skill reached main at 92%.
+      - id: validate-skills
+        name: validate every skill against the spec
+        language: system
+        entry: __SCRIPTS__/validate-all.sh
+        pass_filenames: false
+        files: '\.(md|sh|py)$'
+
+      # Advisory only. The scanner cannot tell a real leak from a skill that
+      # legitimately discusses vendor names, and generic-by-design's own docs
+      # are full of the latter. Failing the commit on it would train people to
+      # pass --no-verify, which costs more than the check is worth.
+      - id: fingerprint-scan
+        name: scan for org fingerprints (advisory)
+        language: system
+        entry: bash -c 'bash generic-by-design/scripts/scan-fingerprints.sh . || true'
+        pass_filenames: false
+        files: '\.md$'
+        verbose: true
+
+exclude: |
+  (?x)^(
+    .*\.(lock|lockb)|
+    .*lock\.json|
+    .*-lock\.yaml|
+    .*/LICENSE
+  )$
