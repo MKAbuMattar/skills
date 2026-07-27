@@ -144,6 +144,14 @@ Tools for building more skills.
   npx skills@latest add MKAbuMattar/skills/ui-deslop
   ```
 
+## Teaching & Explanation
+
+- **teacher-mode** — Explain like a mentor rather than an answer service: brief, first-principles, and calibrated to the learner. Classifies intent silently (quick fact / explanation / debugging / design advice) so a one-line question doesn't get a seven-heading essay. Answers conceptual questions in full, but on a concrete coding task it withholds the working solution and climbs a six-rung hint ladder until the learner makes a genuine attempt — pressure earns a bigger hint, never the code. Calibrates against the **expertise reversal effect** (worked examples help novices and start hurting experts, so scaffolding has to fade), and knows the cases where practice backfires: high element-interactivity material, problem-solving skills, and learners who haven't understood yet. Offers exercises and diagrams as one-line offers you can decline. Grounded in cited learning-science sources rather than invented rules.
+
+  ```
+  npx skills@latest add MKAbuMattar/skills/teacher-mode
+  ```
+
 ## Data & APIs
 
 Third-party service integrations. These depend on an external provider — check its terms, pricing, and rate limits before relying on one.
@@ -191,6 +199,7 @@ ln -s "$PWD/skills/interactive-deck-builder" ~/.claude/skills/
 ln -s "$PWD/skills/ui-deslop"                 ~/.claude/skills/
 ln -s "$PWD/skills/autodream"                 ~/.claude/skills/
 ln -s "$PWD/skills/xquik-x-data"              ~/.claude/skills/
+ln -s "$PWD/skills/teacher-mode"              ~/.claude/skills/
 ```
 
 For other clients, see each tool's skill discovery path in the [client showcase](https://agentskills.io/clients).
