@@ -31,13 +31,13 @@ being asked; it changes how every skill installs.
 
 ## The skills
 
-21 skills. Scripting: `linux-` `python-` `javascript-` `typescript-` `golang-`
+22 skills. Scripting: `linux-` `python-` `javascript-` `typescript-` `golang-`
 `makefile-script-developer`. Authoring: `skill-builder` · `generic-by-design`. Planning:
 `information-architecture` · `deep-discovery` · `plan-interview` · `architecture-audit`.
 CI/CD: `gitops-pipeline-developer` · `gitops-cd-developer`. IaC:
 `terraform-module-developer`. Hygiene: `pre-commit-setup`. QA: `qa`. Presentations:
 `interactive-deck-builder`. Editing: `humanizer` (prose) · `ui-deslop` (visual design).
-Memory: `autodream`.
+Memory: `autodream`. Data: `xquik-x-data` (third-party service).
 
 ## Frontmatter contract
 
@@ -97,7 +97,7 @@ green CI run cannot disagree.
 - **Local hooks** — `.pre-commit-config.yaml`. Install with:
 
   ```bash
-  pip install pre-commit
+  uv tool install pre-commit
   pre-commit install --hook-type pre-commit --hook-type commit-msg
   ```
 
@@ -121,8 +121,10 @@ Two deliberate choices worth knowing before changing them:
   every invocation — that cost is why the limit exists.
 - **One skill, one directory, no cross-imports.** A skill must work when installed alone.
   Never reference a sibling skill's files by relative path; name the skill in prose instead.
-- **Self-contained scripts.** No package manifest, no install step. `bash` + `python3` +
-  standard Unix tools only.
+- **Self-contained scripts.** No package manifest, no install step. `bash` and standard
+  Unix tools; for Python, a [PEP 723](https://peps.python.org/pep-0723/) inline-dependency
+  header so `uv run <script>.py` resolves deps with nothing to install first. Use `uv` as
+  the Python package manager, never `pip`.
 - **Generic by design.** No org names, internal hostnames, real vendor stacks asserted as
   "ours", absolute home paths, or fork-source attributions in skill content. Concrete
   patterns belong in `generic-by-design/scripts/data/*.txt` (gitignored tool data), never

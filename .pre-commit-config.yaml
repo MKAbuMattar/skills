@@ -1,6 +1,6 @@
 # Pre-commit hooks for the skills collection.
 #
-#   pip install pre-commit          (or: pipx install pre-commit)
+#   uv tool install pre-commit
 #   pre-commit install --hook-type pre-commit --hook-type commit-msg
 #
 # The commit-msg hook type is not installed by default, so without that second
@@ -57,6 +57,13 @@ repos:
       # legitimately discusses vendor names, and generic-by-design's own docs
       # are full of the latter. Failing the commit on it would train people to
       # pass --no-verify, which costs more than the check is worth.
+      - id: check-frontmatter
+        name: check the frontmatter contract
+        language: system
+        entry: uv run __SCRIPTS__/check-frontmatter.py
+        pass_filenames: false
+        files: 'SKILL\.md$'
+
       - id: fingerprint-scan
         name: scan for org fingerprints (advisory)
         language: system
