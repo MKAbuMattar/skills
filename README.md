@@ -206,7 +206,9 @@ For other clients, see each tool's skill discovery path in the [client showcase]
 
 ## Contributing
 
-PRs welcome. New skills must follow the [Agent Skills spec](https://agentskills.io/specification) — slim `SKILL.md` (under 200 lines), detail in `references/`, templates in `assets/`, MIT-licensed. Repo conventions and the frontmatter contract are in [AGENTS.md](AGENTS.md).
+PRs welcome. Start with **[CONTRIBUTING.md](.github/CONTRIBUTING.md)**; repo conventions and the frontmatter contract are in [AGENTS.md](AGENTS.md). New skills must follow the [Agent Skills spec](https://agentskills.io/specification) — slim `SKILL.md` (under 200 lines), detail in `references/`, templates in `assets/`, MIT-licensed.
+
+See [CHANGELOG.md](CHANGELOG.md) for what has changed and [ROADMAP.md](ROADMAP.md) for what is planned. Report issues with the [issue forms](https://github.com/MKAbuMattar/skills/issues/new/choose); security problems go through [SECURITY.md](.github/SECURITY.md), never a public issue.
 
 The fastest path:
 
@@ -220,6 +222,13 @@ fingerprints:
 
 ```bash
 bash generic-by-design/scripts/scan-fingerprints.sh ./my-new-skill
+```
+
+Then run the same gate CI runs:
+
+```bash
+bash __SCRIPTS__/validate-all.sh          # every skill at 100%, every .sh parses
+uv run __SCRIPTS__/check-frontmatter.py   # the frontmatter contract
 ```
 
 ## License

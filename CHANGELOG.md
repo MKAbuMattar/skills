@@ -1,0 +1,91 @@
+# Changelog
+
+All notable changes to this collection are documented here. The format is based on
+[Keep a Changelog](https://keepachangelog.com/).
+
+Each skill carries its own `version` in its `SKILL.md` frontmatter, so this file is dated
+rather than versioned at the repo level. A skill's own version bump is noted in its entry.
+
+## [Unreleased]
+
+### Added
+
+- Community health files: `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, a pull
+  request template, and issue forms for bug reports, trigger problems, and skill proposals.
+  The trigger-problem form exists because the `description` carries the entire triggering
+  burden, and a report of the exact wording that failed is the only way to improve one.
+- This changelog and `ROADMAP.md`.
+
+## 2026-07-27
+
+### Added
+
+- **`teacher-mode`** — explains like a mentor rather than an answer service. Classifies
+  intent silently, answers conceptual questions in full, and on a concrete coding task
+  withholds the working solution behind a six-rung hint ladder until the learner attempts it.
+  Calibrated against the expertise reversal effect, so scaffolding fades instead of applying
+  one fixed level, and it documents where practice backfires rather than recommending it
+  unconditionally. Sources cited in `references/`.
+- **Validation gate and CI.** `__SCRIPTS__/validate-all.sh` validates every skill and
+  syntax-checks every bundled shell script; `__SCRIPTS__/check-frontmatter.py` enforces the
+  frontmatter contract. `.github/workflows/validate.yml` runs both on every pull request, and
+  `.pre-commit-config.yaml` runs the same scripts locally. CI and the hook call the same
+  code, so a local pass and a green CI run cannot drift apart.
+
+  Until now nothing enforced the "every skill scores 100%" rule that `AGENTS.md` has always
+  stated. Two pull requests merged with zero automated checks, and a skill reached `main` at
+  92% before anyone noticed.
+
+### Changed
+
+- Python tooling standardised on `uv` with [PEP 723](https://peps.python.org/pep-0723/)
+  inline dependencies, matching the convention `skill-builder` already documented. CI no
+  longer depends on the runner image happening to ship PyYAML.
+
+## 2026-07-26
+
+### Added
+
+- **`autodream`** — harvests replayable know-how from a session into file-based memory, then
+  consolidates the store. The half that earns its keep is the verification discipline: a
+  memory asserting a file or flag exists is a hypothesis, and a negative grep means "wrong
+  target" at least as often as "claim is false".
+- **`ui-deslop`** — the visual counterpart to `humanizer`. 22 catalogued AI design tells,
+  plus GUARDRAILS for telling decorative from load-bearing before deleting anything.
+- **`xquik-x-data`** — X/Twitter data workflows through Xquik. Contributed by @kriptoburak
+  and maintained by Xquik. First third-party service skill in the collection.
+- `AGENTS.md` and `CLAUDE.md` recording the layout, frontmatter contract, and hard rules.
+- Committed `*.txt.example` wordlist templates for the fingerprint scanner, so every category
+  is enablable without committing real org names.
+
+### Fixed
+
+- **`validate-skill.sh` truncated skill bodies.** It treated every `---` line as a
+  frontmatter fence, so any `SKILL.md` containing a horizontal rule or a nested YAML example
+  was measured only as far as that line. `ui-deslop` reported 28 body lines instead of 498
+  and scored 100% while being well over the size limit.
+- **`scan-fingerprints.sh` reported clean scans without scanning.** Two independent
+  false-clean paths in a tool whose entire job is catching leaks:
+  - A missing wordlist made a category return silently, so 5 of 10 never ran while the
+    summary still printed "no fingerprints detected". Skipped categories are now listed and
+    withhold the clean verdict.
+  - Single-file targets were emitted as newline-separated text to `xargs -0`, which read them
+    as one malformed filename. The documented `scan-fingerprints.sh <file>` usage had never
+    matched anything.
+- **Hyphenated words split across lines in normalized descriptions.** Wrapping with
+  `textwrap` defaults broke on hyphens, and inside a `description: |` literal block the
+  newline is preserved. Five skills shipped trigger text containing `cross-\nplatform`,
+  `stack-\nspecific`, `pure-\nNode`, `live-\ndata`, `hover-\nlift`, and `fade-\nup`. Those are
+  matching keywords, so the break degraded the text that decides when a skill loads. CI now
+  checks for this specifically.
+
+### Changed
+
+- **Frontmatter normalized to one contract across every skill**: `name`, `version`,
+  block-scalar `description`, `license`, `compatibility`, `allowed-tools`, `metadata`.
+  `compatibility` now means client support; the prose runtime values it used to hold moved to
+  `metadata.requirements` rather than being dropped. `allowed-tools` lists only what each
+  skill's body actually uses.
+- `ui-deslop` split into `references/patterns.md` and `references/audit-recipes.md`, bringing
+  `SKILL.md` from 498 body lines to 159.
+- `metadata.author` casing canonicalised; third-party authors pass through unchanged.
