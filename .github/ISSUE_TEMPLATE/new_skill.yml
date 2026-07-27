@@ -1,0 +1,49 @@
+name: Propose a skill
+description: Suggest a new skill for the collection.
+title: "skill: "
+labels: ["new skill"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Skills work when they come from real expertise. A proposal built from "best practices
+        for X" produces boilerplate that helps nobody, so the grounding question below is the
+        one that decides whether this gets built.
+  - type: input
+    id: name
+    attributes:
+      label: Proposed name
+      placeholder: "kebab-case, will become the directory name"
+    validations:
+      required: true
+  - type: textarea
+    id: grounding
+    attributes:
+      label: What real experience is this grounded in?
+      description: A task you completed, a runbook you follow, an incident you debugged. Be specific.
+    validations:
+      required: true
+  - type: textarea
+    id: triggers
+    attributes:
+      label: What would a user type to invoke it?
+      description: Real phrasings, including casual ones. This becomes the description.
+      placeholder: |
+        - "write me a ..."
+        - "automate this ..."
+    validations:
+      required: true
+  - type: textarea
+    id: overlap
+    attributes:
+      label: Why is this not covered by an existing skill?
+      description: A skill too close to another will load at the wrong time and make both worse.
+    validations:
+      required: true
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope check
+      options:
+        - label: This is one coherent unit of work, not several bolted together
+        - label: It does not depend on a paid third-party service (or I have noted that it does)

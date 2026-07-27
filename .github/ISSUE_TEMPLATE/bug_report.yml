@@ -1,0 +1,47 @@
+name: Bug report
+description: A skill is wrong, misleading, or does not behave as documented.
+title: "bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For a skill that never activates when it should, use **Skill does not trigger** instead.
+  - type: input
+    id: skill
+    attributes:
+      label: Skill
+      placeholder: "python-script-developer"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Skill version
+      placeholder: "1.0.0 (the `version:` in its SKILL.md)"
+  - type: input
+    id: client
+    attributes:
+      label: Client
+      placeholder: "Claude Code 2.x / opencode / Cursor"
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you asked, what the skill did, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Install with `npx skills@latest add MKAbuMattar/skills/<skill>`
+        2. Ask: "..."
+        3. ...
+  - type: textarea
+    id: validate
+    attributes:
+      label: Gate output (optional)
+      description: Output of `bash __SCRIPTS__/validate-all.sh`, if you ran it.
+      render: shell

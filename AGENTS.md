@@ -28,6 +28,11 @@ being asked; it changes how every skill installs.
 - `<skill-name>/scripts/` — runnable helpers. Self-contained; no install step.
 - `<skill-name>/LICENSE` — MIT, one per skill, so a single-skill install carries its license.
 - `README.md` — human-facing index, grouped by category, with an install snippet per skill.
+- `__SCRIPTS__/` — repo-level tooling: the validation gate and the frontmatter check. Not a
+  skill; the gate skips any directory without a `SKILL.md`.
+- `.github/` — CI workflow plus the community health files (contributing guide, code of
+  conduct, security policy, PR template, issue forms).
+- `CHANGELOG.md` / `ROADMAP.md` — what changed, and what is queued next.
 
 ## The skills
 

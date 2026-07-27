@@ -1,0 +1,43 @@
+name: Skill does not trigger
+description: A skill fails to activate when it should, or activates when it should not.
+title: "trigger: "
+labels: ["trigger"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The `description` carries the entire triggering burden — it is the only thing an agent
+        sees when deciding whether to load a skill. These reports are the most useful way to
+        improve one, so please include the exact wording you used.
+  - type: input
+    id: skill
+    attributes:
+      label: Skill
+      placeholder: "terraform-module-developer"
+    validations:
+      required: true
+  - type: dropdown
+    id: direction
+    attributes:
+      label: Which way did it go wrong?
+      options:
+        - Did not trigger, but should have
+        - Triggered, but should not have
+    validations:
+      required: true
+  - type: textarea
+    id: prompt
+    attributes:
+      label: What you typed, verbatim
+      description: Exact wording matters here. Please do not paraphrase.
+    validations:
+      required: true
+  - type: input
+    id: client
+    attributes:
+      label: Client
+      placeholder: "Claude Code 2.x / opencode"
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected instead
