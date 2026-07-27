@@ -1,0 +1,53 @@
+name: validate
+
+on:
+  pull_request:
+  push:
+    branches: [main, develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  skills:
+    name: skills score 100%
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      # Same script the pre-commit hook runs, so local and CI cannot disagree.
+      - name: Validate every skill
+        run: bash __SCRIPTS__/validate-all.sh
+
+      # PEP 723 inline deps, so uv resolves pyyaml without a manifest and
+      # without relying on whatever the runner image happens to ship.
+      - name: Check frontmatter contract
+        run: uv run __SCRIPTS__/check-frontmatter.py
+
+  fingerprints:
+    name: org fingerprints (advisory)
+    runs-on: ubuntu-latest
+    # Advisory: the scanner cannot distinguish a real leak from a skill that
+    # legitimately names vendors, so this reports without gating the merge.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Enable wordlist categories
+        # The populated wordlists are git-ignored, so without this step 5 of the
+        # 10 categories would not run at all.
+        run: |
+          cd generic-by-design/scripts/data
+          for f in *.txt.example; do cp -n "$f" "${f%.example}"; done
+
+      - name: Scan
+        run: bash generic-by-design/scripts/scan-fingerprints.sh . || true
