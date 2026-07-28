@@ -28,21 +28,24 @@ being asked; it changes how every skill installs.
 - `<skill-name>/scripts/` — runnable helpers. Self-contained; no install step.
 - `<skill-name>/LICENSE` — MIT, one per skill, so a single-skill install carries its license.
 - `README.md` — human-facing index, grouped by category, with an install snippet per skill.
-- `__SCRIPTS__/` — repo-level tooling: the validation gate and the frontmatter check. Not a
-  skill; the gate skips any directory without a `SKILL.md`.
+- `__SCRIPTS__/` — repo-level tooling: the validation gate, the frontmatter check, and the
+  description eval. Not a skill; the gate skips any directory without a `SKILL.md`.
+- `__SCRIPTS__/fixtures/<skill>.json` — eval queries per skill. Kept out of the skill
+  directory on purpose: a single-skill install copies only that directory, and eval data is
+  repo tooling rather than shipped content.
 - `.github/` — CI workflow plus the community health files (contributing guide, code of
   conduct, security policy, PR template, issue forms).
 - `CHANGELOG.md` / `ROADMAP.md` — what changed, and what is queued next.
 
 ## The skills
 
-22 skills. Scripting: `linux-` `python-` `javascript-` `typescript-` `golang-`
+23 skills. Scripting: `linux-` `python-` `javascript-` `typescript-` `golang-`
 `makefile-script-developer`. Authoring: `skill-builder` · `generic-by-design`. Planning:
 `information-architecture` · `deep-discovery` · `plan-interview` · `architecture-audit`.
 CI/CD: `gitops-pipeline-developer` · `gitops-cd-developer`. IaC:
 `terraform-module-developer`. Hygiene: `pre-commit-setup`. QA: `qa`. Presentations:
 `interactive-deck-builder`. Editing: `humanizer` (prose) · `ui-deslop` (visual design).
-Memory: `autodream`. Data: `xquik-x-data` (third-party service).
+Memory: `autodream`. Teaching: `teacher-mode`. Data: `xquik-x-data` (third-party service).
 
 ## Frontmatter contract
 
@@ -85,6 +88,8 @@ No compiler; validation is one script, and it is the source of truth.
 | `bash skill-builder/scripts/new-skill.sh <name> "<description>"` | Scaffold a spec-compliant skill. |
 | `bash generic-by-design/scripts/scan-fingerprints.sh <path>` | Scan for org-specific leaks before publishing. 5 of its 10 categories need wordlists (`scripts/data/*.txt`, copied from the committed `.example` templates); without them those categories report **skipped** and the clean verdict is withheld. |
 | `bash __SCRIPTS__/validate-all.sh` | **The gate.** Validates every skill and syntax-checks every bundled `.sh`. Exits non-zero if any skill is below 100%. Run this before pushing. |
+| `uv run __SCRIPTS__/check-frontmatter.py` | The repo's own contract: required keys, `name` matches directory, LICENSE, description length + trigger phrasing, no hyphenated word split across lines. |
+| `uv run __SCRIPTS__/eval-descriptions.py` | Score descriptions against `__SCRIPTS__/fixtures/<skill>.json`. Reports where a skill loses to a sibling. **A lexical proxy, not a trigger rate** — add `--emit` and run the queries in a real client for the actual check. |
 | `grep -rnE '(#\|//) ?ponytail:' .` | Deferred-shortcut ledger. |
 
 Test a change by loading the skill in a client and running a real task, not by any build step.
@@ -98,7 +103,7 @@ green CI run cannot disagree.
   `main` / `develop`. The `skills` job is blocking: it runs the gate, then checks the
   frontmatter contract (required keys, `name` matches directory, LICENSE present,
   description under 1024 chars and free of hyphenated words split across lines). The
-  `fingerprints` job is advisory and never blocks a merge.
+  `fingerprints` and `descriptions` jobs are advisory and never block a merge.
 - **Local hooks** — `.pre-commit-config.yaml`. Install with:
 
   ```bash
@@ -117,6 +122,12 @@ Two deliberate choices worth knowing before changing them:
   `--no-verify`, which costs more than the check is worth.
 - **Conventional Commits are enforced with commitizen, not commitlint.** commitlint is
   Node-based, and this repo deliberately ships no package manifest.
+- **The description eval is a lexical proxy, and advisory for that reason.** It measures
+  whether a skill outranks its 22 siblings on a query, which is computable. It does not
+  measure whether a model would load it, which is not. Gating on it would invite tuning a
+  description to satisfy a token scorer, and the guide explicitly warns against overfitting
+  to failed queries. Fixtures may set `"proxy_blind": true` where the deciding signal is
+  semantic; those are reported separately rather than counted as failures.
 
 ## Conventions
 

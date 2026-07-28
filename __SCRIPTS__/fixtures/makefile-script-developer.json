@@ -1,0 +1,51 @@
+[
+  {
+    "query": "write a Makefile with targets for build test and deploy",
+    "should_trigger": true
+  },
+  {
+    "query": "add a make target that runs terraform plan per environment",
+    "should_trigger": true
+  },
+  {
+    "query": "clean up this Makefile, the recipes fail silently",
+    "should_trigger": true
+  },
+  {
+    "query": "i want everything exposed as make <target> with self documenting help",
+    "should_trigger": true
+  },
+  {
+    "query": "automate this in make, helm deploy with a confirmation gate",
+    "should_trigger": true
+  },
+  {
+    "query": "add check-tools and check-env preflight targets",
+    "should_trigger": true
+  },
+  {
+    "query": "write a bash script for this instead of using make",
+    "should_trigger": false
+  },
+  {
+    "query": "explain the difference between = and := in make",
+    "should_trigger": false
+  },
+  {
+    "query": "python script that shells out to these commands",
+    "should_trigger": false
+  },
+  {
+    "query": "set up github actions to run these steps",
+    "should_trigger": false
+  },
+  {
+    "query": "why does make say nothing to be done for that target",
+    "should_trigger": true,
+    "note": "a make debugging question legitimately loads this skill; original label was wrong"
+  },
+  {
+    "query": "scaffold a terraform module with wrappers for batch ops",
+    "should_trigger": false
+  }
+]

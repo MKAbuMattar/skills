@@ -53,10 +53,9 @@ repos:
         pass_filenames: false
         files: '\.(md|sh|py)$'
 
-      # Advisory only. The scanner cannot tell a real leak from a skill that
-      # legitimately discusses vendor names, and generic-by-design's own docs
-      # are full of the latter. Failing the commit on it would train people to
-      # pass --no-verify, which costs more than the check is worth.
+      # Blocking. Covers the repo's own contract, which the spec validator does
+      # not check: required key set, name matching the directory, and the
+      # description defects that have actually shipped here.
       - id: check-frontmatter
         name: check the frontmatter contract
         language: system
@@ -64,6 +63,10 @@ repos:
         pass_filenames: false
         files: 'SKILL\.md$'
 
+      # Advisory only. The scanner cannot tell a real leak from a skill that
+      # legitimately discusses vendor names, and generic-by-design's own docs
+      # are full of the latter. Failing the commit on it would train people to
+      # pass --no-verify, which costs more than the check is worth.
       - id: fingerprint-scan
         name: scan for org fingerprints (advisory)
         language: system

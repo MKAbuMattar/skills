@@ -1,0 +1,50 @@
+[
+  {
+    "query": "this dashboard looks AI generated, make it look intentional",
+    "should_trigger": true
+  },
+  {
+    "query": "strip the purple gradient hero and the glassmorphism off this page",
+    "should_trigger": true
+  },
+  {
+    "query": "my landing page has three identical feature cards, fix that",
+    "should_trigger": true
+  },
+  {
+    "query": "review this UI for templated default design patterns",
+    "should_trigger": true
+  },
+  {
+    "query": "everything is centered with stacked shadows, deslop it",
+    "should_trigger": true
+  },
+  {
+    "query": "make this deck look human designed instead of default component library",
+    "should_trigger": true
+  },
+  {
+    "query": "humanize this marketing copy",
+    "should_trigger": false
+  },
+  {
+    "query": "explain what glassmorphism actually is",
+    "should_trigger": false
+  },
+  {
+    "query": "build me an interactive html deck with threejs scenes",
+    "should_trigger": false
+  },
+  {
+    "query": "write a python script to screenshot these pages",
+    "should_trigger": false
+  },
+  {
+    "query": "audit my codebase for shallow modules",
+    "should_trigger": false
+  },
+  {
+    "query": "plan the information architecture for this site",
+    "should_trigger": false
+  }
+]

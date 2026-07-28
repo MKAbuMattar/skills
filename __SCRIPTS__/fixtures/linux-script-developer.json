@@ -1,0 +1,50 @@
+[
+  {
+    "query": "write a deploy script that rsyncs build/ to the box and restarts the service",
+    "should_trigger": true
+  },
+  {
+    "query": "i need a bash one-liner installer folks can curl | sh",
+    "should_trigger": true
+  },
+  {
+    "query": "harden this .sh, it silently keeps going when a command fails",
+    "should_trigger": true
+  },
+  {
+    "query": "make me a shell tool that batch renames everything in ~/Downloads",
+    "should_trigger": true
+  },
+  {
+    "query": "automate this in bash pls, its a pile of docker commands i keep retyping",
+    "should_trigger": true
+  },
+  {
+    "query": "wrap this in something with proper arg validation and colored output",
+    "should_trigger": true
+  },
+  {
+    "query": "write a python script that reads a csv and uploads rows to postgres",
+    "should_trigger": false
+  },
+  {
+    "query": "convert this bash script into a Makefile with real targets",
+    "should_trigger": false
+  },
+  {
+    "query": "give me a node CLI that parses args with parseArgs",
+    "should_trigger": false
+  },
+  {
+    "query": "i need one static binary i can ship with no runtime deps",
+    "should_trigger": false
+  },
+  {
+    "query": "explain how the shell resolves PATH lookups",
+    "should_trigger": false
+  },
+  {
+    "query": "review my terraform module for missing variable descriptions",
+    "should_trigger": false
+  }
+]

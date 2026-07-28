@@ -1,0 +1,50 @@
+[
+  {
+    "query": "write a typescript cli that validates our config files",
+    "should_trigger": true
+  },
+  {
+    "query": "i need a typed node script, strict tsconfig, run it with tsx",
+    "should_trigger": true
+  },
+  {
+    "query": "automate this in ts and give me discriminated union error classes",
+    "should_trigger": true
+  },
+  {
+    "query": "convert this .js utility to .ts with proper argv types",
+    "should_trigger": true
+  },
+  {
+    "query": "add exhaustiveness checks so a new enum case fails the build",
+    "should_trigger": true
+  },
+  {
+    "query": "make me a typed one off processor for these records",
+    "should_trigger": true
+  },
+  {
+    "query": "plain javascript is fine, just a quick node script",
+    "should_trigger": false
+  },
+  {
+    "query": "write a python cli with argparse",
+    "should_trigger": false
+  },
+  {
+    "query": "explain how structural typing differs from nominal typing",
+    "should_trigger": false
+  },
+  {
+    "query": "why is my tsconfig paths mapping not resolving at runtime",
+    "should_trigger": false
+  },
+  {
+    "query": "build a terraform module with typed variables",
+    "should_trigger": false
+  },
+  {
+    "query": "makefile target that runs tsc --noEmit",
+    "should_trigger": false
+  }
+]

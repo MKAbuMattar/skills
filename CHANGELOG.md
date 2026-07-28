@@ -10,6 +10,36 @@ rather than versioned at the repo level. A skill's own version bump is noted in 
 
 ### Added
 
+- **Description eval harness** (roadmap #4). `__SCRIPTS__/eval-descriptions.py` scores each
+  skill's description against fixtures in `__SCRIPTS__/fixtures/<skill>.json`, reporting
+  where a skill loses to one of its 22 siblings. Fixtures for the six script-developer
+  skills plus the `humanizer` / `ui-deslop` pair, 96 queries with near-miss negatives.
+
+  It is deliberately a **lexical proxy, not a trigger rate**: whether a model loads a skill
+  is semantic and no token scorer reproduces it. `--emit` prints the queries for a real
+  client run, which remains the actual check. Advisory in CI for the same reason, since
+  gating on it would invite tuning descriptions to satisfy a scorer.
+
+### Fixed
+
+- **`linux-script-developer` under-triggered on its own canonical use case.** A query for a
+  deploy script ranked it 7th, behind `makefile-script-developer`, because its description
+  was the thinnest of the six script skills (573 chars) and named "deployment script"
+  without the surrounding category. It now covers server and deployment automation
+  explicitly: releases and rollbacks, service restarts and health checks, cron jobs, log
+  rotation, backup and restore, file sync, and box bootstrap. Bumped to 1.1.0.
+- **`humanizer` had no scope boundary against visual design.** `ui-deslop` did not exist
+  when it was written, so nothing in the description said "prose". It now names the artifacts
+  it works on (essays, articles, drafts, documentation, emails, copy). Bumped to 1.1.0.
+
+  Worth recording how this was fixed, because the first attempt made it worse: adding "for a
+  UI, use the ui-deslop skill instead" injected that sibling's keywords into the description
+  and pushed a design query *further* toward `humanizer`. Tightening the positive scope works
+  where a "use X instead" pointer backfires.
+
+- Misplaced comment in `.pre-commit-config.yaml` that labelled the blocking frontmatter check
+  as "advisory only".
+
 - Community health files: `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, a pull
   request template, and issue forms for bug reports, trigger problems, and skill proposals.
   The trigger-problem form exists because the `description` carries the entire triggering

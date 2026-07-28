@@ -1,0 +1,56 @@
+[
+  {
+    "query": "humanize this blog post, it reads like ChatGPT wrote it",
+    "should_trigger": true
+  },
+  {
+    "query": "why does this draft sound so AI generated",
+    "should_trigger": true
+  },
+  {
+    "query": "edit this so it loses all the em dashes and the rule of three",
+    "should_trigger": true
+  },
+  {
+    "query": "make this cover letter sound like an actual person wrote it",
+    "should_trigger": true
+  },
+  {
+    "query": "remove the AI slop from this README intro",
+    "should_trigger": true
+  },
+  {
+    "query": "final pass on this essay, does it read like a human",
+    "should_trigger": true
+  },
+  {
+    "query": "this landing page looks AI generated, fix the design",
+    "should_trigger": false
+  },
+  {
+    "query": "translate this to arabic",
+    "should_trigger": false
+  },
+  {
+    "query": "summarize this pdf in three bullets",
+    "should_trigger": false,
+    "proxy_blind": true,
+    "note": "'three' collides with 'rule-of-three' in the description. Pure token coincidence."
+  },
+  {
+    "query": "review my react component styling for templated patterns",
+    "should_trigger": false,
+    "proxy_blind": true,
+    "note": "'review' and 'patterns' are shared vocabulary with ui-deslop; the deciding signal is 'react component', which is semantic."
+  },
+  {
+    "query": "explain why language models overuse em dashes",
+    "should_trigger": false,
+    "proxy_blind": true,
+    "note": "'em dashes' is literally in the description. The deciding signal is 'explain why', i.e. teacher-mode."
+  },
+  {
+    "query": "check this commit message follows conventional commits",
+    "should_trigger": false
+  }
+]

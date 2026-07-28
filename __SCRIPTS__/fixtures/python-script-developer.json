@@ -1,0 +1,50 @@
+[
+  {
+    "query": "write a python script to dedupe rows in ~/Downloads/leads_final_v2.csv",
+    "should_trigger": true
+  },
+  {
+    "query": "i need a small cli tool with argparse that batch resizes images",
+    "should_trigger": true
+  },
+  {
+    "query": "automate this in python, walk a dir tree and report files over 100mb",
+    "should_trigger": true
+  },
+  {
+    "query": "my manager wants a one off processor that turns these json logs into a summary",
+    "should_trigger": true
+  },
+  {
+    "query": "harden this .py, it dies on the first bad row instead of logging and continuing",
+    "should_trigger": true
+  },
+  {
+    "query": "add type hints and real exception handling to this scraper",
+    "should_trigger": true
+  },
+  {
+    "query": "write a typescript cli with strict mode and discriminated union argv",
+    "should_trigger": false
+  },
+  {
+    "query": "make me a go program i can cross compile for windows",
+    "should_trigger": false
+  },
+  {
+    "query": "i need a bash script with set -euo pipefail for our CI",
+    "should_trigger": false
+  },
+  {
+    "query": "explain how python's GIL actually works",
+    "should_trigger": false
+  },
+  {
+    "query": "set up pre-commit hooks with black and mypy for this repo",
+    "should_trigger": false
+  },
+  {
+    "query": "build a terraform module for an s3 bucket",
+    "should_trigger": false
+  }
+]

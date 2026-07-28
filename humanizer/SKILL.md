@@ -1,15 +1,16 @@
 ---
 name: humanizer
-version: 1.0.0
+version: 1.1.0
 description: |
   Edit or review text to remove signs of AI-generated writing — inflated significance
   ('pivotal moment', 'evolving landscape'), promotional language ('nestled',
   'breathtaking'), superficial -ing analyses ('highlighting', 'underscoring'), vague
   attributions ('industry experts'), em-dash overuse, rule-of-three patterns, AI
-  vocabulary ('delve', 'tapestry', 'testament'), copula avoidance ('serves as', 'functions
-  as'), passive voice, negative parallelisms ('not just X, but Y'), filler phrases,
-  sycophantic openings ('Great question!'), and the rest of the 29-pattern catalog from
-  Wikipedia's 'Signs of AI writing' guide. Use this skill whenever the user wants to
+  vocabulary ('delve', 'tapestry'), copula avoidance ('serves as'), passive voice,
+  negative parallelisms ('not just X, but Y'), filler phrases, sycophantic openings
+  ('Great question!'), and the rest of the 29-pattern catalog from Wikipedia's 'Signs of
+  AI writing'. Works on written prose only: essays, articles, drafts,
+  documentation, emails, marketing copy. Use this skill whenever the user wants to
   humanize text, remove AI tells, edit AI-sounding writing, make text sound less like
   ChatGPT, do a final 'does this read like a person wrote it' pass, or hits you with
   phrases like 'humanize this', 'make this sound less AI', 'remove the AI slop', 'edit
