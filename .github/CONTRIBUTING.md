@@ -59,9 +59,19 @@ Run the same gate CI runs. It takes about a second and needs only `bash` and
 [`uv`](https://docs.astral.sh/uv/):
 
 ```bash
-bash __SCRIPTS__/validate-all.sh        # every skill at 100%, every .sh parses
-uv run __SCRIPTS__/check-frontmatter.py # the frontmatter contract
+bash __SCRIPTS__/validate-all.sh          # every skill at 100%, every .sh parses
+uv run __SCRIPTS__/check-frontmatter.py   # the frontmatter contract
+uv run __SCRIPTS__/eval-descriptions.py   # does your description beat its siblings?
 ```
+
+The last one is worth understanding if you are adding a skill. This repo ships six
+near-identical "write me a script" skills, so the real risk is not that a description is
+bad in isolation but that it loses to a sibling. Add fixtures at
+`__SCRIPTS__/fixtures/<skill>.json` with should-trigger and should-not-trigger queries, and
+make the negatives **near-misses** (a query that belongs to a sibling), not unrelated noise.
+
+It is a lexical proxy, not a trigger rate. `--emit` prints the queries to run in a real
+client, which is the only check that actually measures triggering.
 
 Optionally install the hooks so this runs automatically:
 

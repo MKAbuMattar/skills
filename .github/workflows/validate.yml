@@ -51,3 +51,18 @@ jobs:
 
       - name: Scan
         run: bash generic-by-design/scripts/scan-fingerprints.sh . || true
+
+  descriptions:
+    name: description discrimination (advisory)
+    runs-on: ubuntu-latest
+    # Advisory: this is a lexical proxy, not a trigger rate. Whether a model
+    # loads a skill is semantic, so gating a merge on a token scorer would fail
+    # PRs for the wrong reason and invite overfitting the description to it.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - name: Score descriptions against fixtures
+        run: uv run __SCRIPTS__/eval-descriptions.py

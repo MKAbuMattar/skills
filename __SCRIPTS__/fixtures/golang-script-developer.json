@@ -1,0 +1,52 @@
+[
+  {
+    "query": "write a go program that tails a log file and ships lines to an endpoint",
+    "should_trigger": true
+  },
+  {
+    "query": "i need a single binary cli, cross compile for linux and windows",
+    "should_trigger": true
+  },
+  {
+    "query": "automate this in golang with proper context cancellation",
+    "should_trigger": true
+  },
+  {
+    "query": "make me a go tool that embeds its templates with go:embed",
+    "should_trigger": true
+  },
+  {
+    "query": "harden this .go, it ignores the error from the http call",
+    "should_trigger": true
+  },
+  {
+    "query": "add graceful SIGINT handling and distinct exit codes per failure",
+    "should_trigger": true
+  },
+  {
+    "query": "same tool but as a python script",
+    "should_trigger": false
+  },
+  {
+    "query": "explain how the go scheduler handles blocking syscalls",
+    "should_trigger": false
+  },
+  {
+    "query": "write a bash wrapper that calls this binary",
+    "should_trigger": false
+  },
+  {
+    "query": "Makefile with cross compile targets for each GOOS and GOARCH",
+    "should_trigger": false,
+    "proxy_blind": true,
+    "note": "both skills legitimately apply; the deliverable is a Makefile but the domain is Go. A model resolves this from intent, a token scorer cannot."
+  },
+  {
+    "query": "set up a CI pipeline that builds and scans the image",
+    "should_trigger": false
+  },
+  {
+    "query": "review this handler for security holes",
+    "should_trigger": false
+  }
+]

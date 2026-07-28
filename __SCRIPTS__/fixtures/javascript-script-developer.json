@@ -1,0 +1,50 @@
+[
+  {
+    "query": "write a node script that watches a folder and uploads new files",
+    "should_trigger": true
+  },
+  {
+    "query": "make me a small npm cli, skip yargs if you can",
+    "should_trigger": true
+  },
+  {
+    "query": "automate this in JS, hit the api, page through results, write ndjson",
+    "should_trigger": true
+  },
+  {
+    "query": "i need a one off .mjs processor for these log files",
+    "should_trigger": true
+  },
+  {
+    "query": "this script uses console.log for its errors, clean that up",
+    "should_trigger": true
+  },
+  {
+    "query": "add graceful SIGTERM handling to this worker",
+    "should_trigger": true
+  },
+  {
+    "query": "write the same thing but in typescript with strict types",
+    "should_trigger": false
+  },
+  {
+    "query": "python script to parse this csv please",
+    "should_trigger": false
+  },
+  {
+    "query": "explain the node event loop and the microtask queue",
+    "should_trigger": false
+  },
+  {
+    "query": "write a Makefile that runs npm ci then the tests",
+    "should_trigger": false
+  },
+  {
+    "query": "set up husky and lint-staged for this repo",
+    "should_trigger": false
+  },
+  {
+    "query": "this react landing page looks AI generated, fix the design",
+    "should_trigger": false
+  }
+]

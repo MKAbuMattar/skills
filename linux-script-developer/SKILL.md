@@ -1,14 +1,17 @@
 ---
 name: linux-script-developer
-version: 1.0.0
+version: 1.1.0
 description: |
   Write production-ready Bash scripts with strict error handling (`set -euo pipefail`),
   validated argument parsing, colored user feedback, and cross-platform compatibility
   (Linux, macOS, Windows via Git Bash/WSL). Use this skill whenever the user asks for a
-  `.sh` script, a shell script, a Bash one-liner installer, a deployment script, an
-  automation/CI script, a CLI wrapper, or a file-batch processor — including casual
-  phrasings like "write a script to ...", "automate this in bash", or "make me a shell
-  tool". Also use when reviewing or hardening an existing Bash script.
+  `.sh` script, a shell script, a Bash one-liner installer, a CLI wrapper, or a
+  file-batch processor, and for server and deployment automation generally: releasing or
+  rolling back a build, restarting or health-checking a service, scheduled and cron jobs,
+  log rotation, backup and restore, syncing files between machines, and bootstrapping a
+  box. Includes casual phrasings like "write a script to ...", "automate this in bash",
+  or "make me a shell tool". Also use when reviewing or hardening an existing Bash
+  script.
 license: MIT
 compatibility: claude-code opencode
 allowed-tools:
