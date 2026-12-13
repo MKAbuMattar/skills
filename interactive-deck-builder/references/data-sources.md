@@ -16,11 +16,7 @@ Pick the pattern that fits your data source.
 
 For data accessible via command-line tools. The discovery script runs read-only commands and emits values you paste into the deck.
 
-Preset scripts ship in `scripts/discover/`:
-
-- `kubectl.sh` — Kubernetes cluster facts (nodes, pods, namespaces, HPAs, storage classes).
-- `git-stats.sh` — repository facts (commits, contributors, files, languages).
-- `npm-deps.sh` — dependency tree facts (count, top-level vs transitive, vulnerabilities).
+The skill ships one preset, `scripts/discover-cluster.sh` (read-only Kubernetes cluster facts). For other CLIs (git history, dependency trees, `psql`), write a small script in the deck's own `scripts/discover/` folder following the pattern below.
 
 Pattern for a custom CLI discovery:
 

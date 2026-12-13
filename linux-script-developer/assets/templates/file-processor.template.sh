@@ -68,7 +68,8 @@ process_file() {
     fi
 
     # Validate file content
-    local line_count=$(wc -l < "$file")
+    local line_count
+    line_count=$(wc -l < "$file")
     if [ "$line_count" -eq 0 ]; then
         warn "Skipping empty file: $file"
         return 0
@@ -105,6 +106,7 @@ main() {
                 ;;
             -*)
                 error "Unknown option: $1"
+                exit 2
                 ;;
             *)
                 files+=("$1")
@@ -116,12 +118,13 @@ main() {
     # Validate arguments
     if [ "${#files[@]}" -eq 0 ]; then
         error "No files specified. Use -h for help."
+        exit 2
     fi
 
     # Create output directory
     if [ ! -d "$OUTPUT_DIR" ]; then
         info "Creating output directory: $OUTPUT_DIR"
-        mkdir -p "$OUTPUT_DIR" || error "Failed to create output directory"
+        mkdir -p "$OUTPUT_DIR" || { error "Failed to create output directory"; exit 1; }
     fi
 
     # Process files
@@ -132,9 +135,9 @@ main() {
 
     for file in "${files[@]}"; do
         if process_file "$file"; then
-            ((processed++))
+            processed=$((processed + 1))
         else
-            ((failed++))
+            failed=$((failed + 1))
         fi
     done
 

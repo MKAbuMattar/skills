@@ -33,6 +33,19 @@ deno run --allow-read script.ts
 
 Deno also runs TypeScript natively, with stricter security defaults. See `runtimes.md` (in `javascript-script-developer` if installed) for when to pick Deno.
 
+### Plain `node` (Node 22.18+, 23.6+)
+
+```bash
+node script.ts
+```
+
+Node strips types natively, with no loader. It only erases syntax: enums, namespaces, and
+constructor parameter properties (`constructor(readonly x: string)`) throw
+`ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX`. Set `erasableSyntaxOnly: true` (TS 5.8+) so `tsc`
+flags them. Relative imports must name the real `.ts` file; add
+`allowImportingTsExtensions` with `noEmit`, or `rewriteRelativeImportExtensions` (TS 5.7+)
+when `tsc` also builds the output.
+
 ### `node --import tsx` (Node 20+)
 
 ```bash

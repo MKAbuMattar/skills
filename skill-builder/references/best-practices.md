@@ -84,7 +84,7 @@ Concise stepwise guidance with a working example outperforms exhaustive document
 
 ### Structure large skills with progressive disclosure
 
-Keep `SKILL.md` under 500 lines / 5,000 tokens. Move detail to `references/<topic>.md`. Tell the agent **when** to load each file:
+Keep `SKILL.md` under 5,000 tokens; the spec allows 500 lines, this repo targets 200. Move detail to `references/<topic>.md`. Tell the agent **when** to load each file:
 
 > "Read `references/api-errors.md` if the API returns a non-200 status code."
 
@@ -105,6 +105,29 @@ For flexible instructions, explaining **why** beats rigid directives. An agent t
 3. Look for race conditions in concurrent code paths
 4. Confirm error messages don't leak internal details
 ```
+
+### Goal, why, and done criteria beat railroading
+
+A numbered script of every step makes the agent follow the script even when the task does
+not fit it. State the goal, why it matters, and what done looks like; keep numbered steps
+only where order or completeness is load-bearing (a migration sequence, an interview whose
+question order shapes the answers).
+
+### Normal volume
+
+State each rule once, with its reason. ALL-CAPS MUST/NEVER/CRITICAL, "be extra careful",
+and bold-everything urgency make current models over-apply a rule to cases it was never
+meant for. A real hard boundary stays, phrased plainly: "Do not run the migration without
+`--backup`; a failed run cannot be rolled back otherwise."
+
+Do not script reasoning either. "Think step by step", `<thinking>` scaffolds, and "write out
+your reasoning first" duplicate built-in thinking.
+
+### Say when to delegate, do not mandate it
+
+A single agent using skills often beats a predefined team of specialist subagents, and a
+mandated fan-out costs far more tokens. Describe when delegation pays (independent work that
+can run in parallel, a fresh context for a blind review) and let the agent choose.
 
 ### Be prescriptive when operations are fragile
 
@@ -197,19 +220,18 @@ Progress:
 - [ ] Step 5: Verify output (run `scripts/verify_output.py`)
 ```
 
-### Validation loops
+### One final check, not a ritual
 
-Tell the agent to verify its own work before moving on:
+Give the agent a concrete completion check, ideally a script, and a retry limit. Skip
+"double-check your work", "re-read after each step", and "review your output before
+returning": current models check their own work unprompted, and the ritual adds tokens
+without adding accuracy. Verification skills, whose scripts tell the agent whether the
+output is right, tend to be the highest-impact skills of all.
 
 ```markdown
-## Editing workflow
-1. Make your edits
-2. Run validation: `python scripts/validate.py output/`
-3. If validation fails:
-   - Review the error message
-   - Fix the issues
-   - Run validation again
-4. Only proceed when validation passes
+## Done when
+`python scripts/validate.py output/` exits 0. On failure, fix what the error names and
+rerun, up to 3 times; then report the remaining errors instead of looping.
 ```
 
 ### Plan-validate-execute

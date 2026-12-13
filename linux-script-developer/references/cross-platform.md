@@ -24,7 +24,7 @@ OS="$(detect_os)"
 | Shebang              | `#!/usr/bin/env bash` — never `#!/bin/bash` (macOS ships Bash 3.2 there; Alpine has no Bash) |
 | Line endings         | Always LF (`\n`). Editors set to "auto" can corrupt scripts on Windows. Use `.editorconfig`. |
 | Path separators      | Use `/`. Bash on Windows (Git Bash, WSL, MSYS2) handles it.                            |
-| `sed -i` in-place    | `sed -i'' -e '...' file` (empty string after `-i` is required by macOS BSD `sed`)      |
+| `sed -i` in-place    | `sed -i.bak -e '...' file && rm -f file.bak`. `sed -i'' -e` makes BSD `sed` write a `file-e` backup |
 | `readlink -f`        | Not on macOS. Use `"$(cd "$(dirname "$0")" && pwd)"`                                   |
 | `date` formatting    | macOS uses BSD `date`; avoid `date -d "1 day ago"`. Use `date -v-1d` on macOS or compute in another tool. |
 | `grep -P`            | PCRE not on macOS. Use `grep -E` (extended regex)                                      |

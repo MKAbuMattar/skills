@@ -180,7 +180,7 @@ kubectl create namespace argo-rollouts
 kubectl apply -n argo-rollouts -f https://github.com/argoproj/argo-rollouts/releases/latest/download/install.yaml
 ```
 
-(Pin `latest` to a specific tag in production — see `gitops-pipeline-developer/references/supply-chain.md`.)
+(Pin `latest` to a specific tag in production; the gitops-pipeline-developer skill covers pinning and checksum verification for downloads.)
 
 Add the `kubectl-argo-rollouts` plugin so humans can `kubectl argo rollouts get my-app` to watch progress.
 

@@ -262,18 +262,18 @@ check_simple_assignment_preferred() {
 
 check_portable_sed() {
     # `sed -i 'expr'` (Linux only) and `sed -i '' 'expr'` (BSD only) are non-portable.
-    # The portable form is `sed -i'' -e 'expr'` (no space, with -e).
+    # The portable form is `sed -i.bak -e 'expr' file && rm file.bak`.
     if grep -nE "sed[[:space:]]+-i[[:space:]]+'" "$MAKEFILE" >/dev/null \
        || grep -nE "sed[[:space:]]+-i[[:space:]]+\"" "$MAKEFILE" >/dev/null; then
         # Check that it's the portable empty-string form: -i ''
         if grep -nE "sed[[:space:]]+-i[[:space:]]+''" "$MAKEFILE" >/dev/null; then
             # macOS-only form
             if ! grep -nE "sed[[:space:]]+-i''" "$MAKEFILE" >/dev/null; then
-                record_fail "Portable sed -i" "Found 'sed -i \"\"' (BSD-only) — use 'sed -i'\\'''\\'' -e ...' for both BSD and GNU"
+                record_fail "Portable sed -i" "Found 'sed -i \"\"' (BSD-only); use 'sed -i.bak -e ... && rm file.bak' for both BSD and GNU"
                 return
             fi
         else
-            record_fail "Portable sed -i" "Found 'sed -i' followed by expression (GNU-only) — use 'sed -i'\\'''\\'' -e ...' for portability"
+            record_fail "Portable sed -i" "Found 'sed -i' followed by expression (GNU-only); use 'sed -i.bak -e ... && rm file.bak' for portability"
             return
         fi
     fi

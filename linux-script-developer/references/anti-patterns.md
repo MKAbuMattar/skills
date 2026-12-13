@@ -155,7 +155,7 @@ grep -P '\d+' file
 readlink -f script.sh
 
 # GOOD — portable equivalents
-sed -i'' -e 's/a/b/' file       # works on macOS and Linux
+sed -i.bak -e 's/a/b/' file && rm -f file.bak   # GNU and BSD
 grep -E '[0-9]+' file
 "$(cd "$(dirname "$0")" && pwd)"
 ```

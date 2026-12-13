@@ -188,7 +188,7 @@ Then update `.lintstagedrc.json` to include eslint-fix:
    npx tsc --noEmit
    ```
 
-   Install with `npx husky add .husky/pre-push 'npx tsc --noEmit'`.
+   Husky v9 removed `husky add`; create the file directly and it is picked up.
 
 ## Adding commit-msg checks (Conventional Commits)
 

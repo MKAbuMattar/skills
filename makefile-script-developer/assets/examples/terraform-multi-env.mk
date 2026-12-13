@@ -101,7 +101,8 @@ S3_CREDS_EXPORT := export AWS_ACCESS_KEY_ID=$$(yq '.s3.access_key' secrets.yaml)
 define run_with_log
 	@mkdir -p $(LOG_DIR)
 	@echo "===== $(CMD) START $(TIMESTAMP) =====" | tee -a $(LOG_FILE)
-	@cd $(LAYER) && $(1) 2>&1 | sed 's/\x1b\[[0-9;]*m//g' | tee -a ../$(LOG_FILE); EXIT_CODE=$$?; \
+	@cd $(LAYER); EXIT_CODE=0; \
+	$(1) 2>&1 | sed 's/\x1b\[[0-9;]*m//g' | tee -a ../$(LOG_FILE) || EXIT_CODE=$$?; \
 	echo "===== $(CMD) END (EXIT: $$EXIT_CODE) =====" | tee -a ../$(LOG_FILE); \
 	exit $$EXIT_CODE
 endef

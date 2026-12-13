@@ -10,6 +10,7 @@
  *   status   Show current status
  */
 import { parseArgs } from "node:util";
+import { realpathSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import process from "node:process";
 
@@ -146,16 +147,23 @@ async function main() {
 
 // ---------- entrypoint ----------
 
-const isEntry = process.argv[1] === fileURLToPath(import.meta.url);
+// realpath: an npm bin symlink puts the link's path in argv[1], not this file's.
+const isEntry =
+  process.argv[1] !== undefined &&
+  realpathSync(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isEntry) {
+  // exitCode, not exit(): exit() can drop stdout still queued for a pipe.
   main()
-    .then((code) => process.exit(code ?? 0))
+    .then((code) => {
+      process.exitCode = code ?? 0;
+    })
     .catch((err) => {
       if (err.exitCode != null) {
         log.error(err.message);
-        process.exit(err.exitCode);
+        process.exitCode = err.exitCode;
+        return;
       }
       log.error("unexpected:", err.stack ?? err.message);
-      process.exit(1);
+      process.exitCode = 1;
     });
 }

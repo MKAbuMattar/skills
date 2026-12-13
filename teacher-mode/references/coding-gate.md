@@ -32,7 +32,7 @@ Climb one rung at a time. Stop the moment they get it.
 5. **Partial code.** The scaffold with the key line blank.
 6. **Full solution.** Only after a genuine attempt, and always with the reasoning first.
 
-Never jump to 6. Never dump a solution before the reasoning: a correct answer whose
+Don't skip to 6, and don't give a solution before its reasoning: a correct answer whose
 derivation is invisible teaches nothing that survives the next problem.
 
 ## Sizing the hint

@@ -105,19 +105,22 @@ deploy:
 
 ```makefile
 SHELL := /bin/bash
-# .SHELLFLAGS not set — Make calls /bin/bash -c "..." without -e, so the recipe
-# continues past failures within the same line.
+# .SHELLFLAGS not set: Make calls /bin/bash -c "..." without -e, so a logical line
+# continues past a failing command joined with `;`.
 
 deploy:
-	cd build/                # ❌ if cd fails, the next line still runs in cwd
-	rm -rf *                 # 🔥 deletes Makefile root
+	cd build/; \
+	rm -rf *                 # 🔥 if cd fails, this deletes the Makefile root
 ```
 
 ```makefile
 .SHELLFLAGS := -euo pipefail -c
 ```
 
-Makefile shell semantics: each *line* of a recipe is its own shell invocation. `set -e` only matters when a single line has multiple commands joined by `;` or `&&` — but you do hit that constantly with multi-line escapes (`\` continuations).
+Makefile shell semantics: each logical recipe line (after `\` continuations are joined)
+is its own shell invocation, and Make stops when one exits non-zero. `set -e` matters
+inside a line, where commands are joined by `;` or newlines-with-`\`, which is most of
+the multi-step recipes in this skill.
 
 ---
 

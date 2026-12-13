@@ -125,17 +125,12 @@ func run(ctx context.Context, a args) error {
 	result := data
 
 	// Output
-	var out io.Writer = os.Stdout
-	if a.output != "" {
-		of, err := os.Create(a.output)
-		if err != nil {
-			return fmt.Errorf("create %q: %w", a.output, err)
+	if a.output == "" {
+		if _, err := os.Stdout.Write(result); err != nil {
+			return fmt.Errorf("write: %w", err)
 		}
-		defer of.Close()
-		out = of
-	}
-	if _, err := out.Write(result); err != nil {
-		return fmt.Errorf("write: %w", err)
+	} else if err := writeFile(a.output, result); err != nil {
+		return err
 	}
 
 	// Respect cancellation between phases:
@@ -143,6 +138,24 @@ func run(ctx context.Context, a args) error {
 		return err
 	}
 
+	return nil
+}
+
+// writeFile reports the Close error too: for a written file it can be the only sign the
+// data never reached disk, and a bare defer f.Close() discards it.
+func writeFile(path string, data []byte) (err error) {
+	f, err := os.Create(path)
+	if err != nil {
+		return fmt.Errorf("create %q: %w", path, err)
+	}
+	defer func() {
+		if cerr := f.Close(); cerr != nil && err == nil {
+			err = fmt.Errorf("close %q: %w", path, cerr)
+		}
+	}()
+	if _, err := f.Write(data); err != nil {
+		return fmt.Errorf("write %q: %w", path, err)
+	}
 	return nil
 }
 

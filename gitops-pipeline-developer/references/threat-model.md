@@ -92,4 +92,4 @@ This is the single most-important rule in the skill. A pipeline that ignores it 
 
 - **Image-level supply-chain integrity** — covered by `references/security-levels.md` (cosign sign + Vault transit).
 - **Tool-binary supply-chain integrity** — covered by `references/supply-chain.md` (pin + SHA256 verify).
-- **Secret exfiltration via build logs** — covered in `SKILL.md` gotchas ("never `echo $$SECRET`", `@`-prefix credential-bearing lines).
+- **Secret exfiltration via build logs**: covered in the `SKILL.md` gotchas (never echo a secret; keep credential-bearing commands out of `set -x` output).

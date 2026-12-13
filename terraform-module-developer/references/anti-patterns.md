@@ -303,9 +303,15 @@ variable "<prefix>_tags" { ... }
 Good:
 
 ```hcl
-# wrappers/variables.tf — exactly two variables
-variable "defaults" { type = any; default = {} }
-variable "items"    { type = any; default = {} }
+# wrappers/variables.tf: exactly two variables, typed as in the section above
+variable "defaults" {
+  type    = object({ ... })      # one optional() field per root variable
+  default = {}
+}
+variable "items" {
+  type    = map(object({ ... })) # same field set as defaults
+  default = {}
+}
 ```
 
 The wrapper threads root variables through `try(each.value.x, var.defaults.x, <fallback>)`. It never declares them.

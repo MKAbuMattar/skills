@@ -10,12 +10,13 @@ Under-specified description → skill won't trigger when it should. Over-broad d
 
 ## Writing effective descriptions
 
-Four principles:
+Five principles:
 
 1. **Imperative phrasing.** "Use this skill when..." beats "This skill does...". The agent is deciding whether to act, not reading a brochure.
 2. **User intent, not implementation.** Describe what the user is trying to achieve, not the skill's internal mechanics.
-3. **Be pushy.** Explicitly list contexts where the skill applies, including casual phrasings: "...even if they don't explicitly mention 'CSV' or 'analysis'."
-4. **Stay concise.** A few sentences to a short paragraph. Hard limit: 1024 chars.
+3. **Name the phrasings.** List the contexts and casual wording users actually type: "...even if they don't explicitly mention 'CSV' or 'analysis'." A description is a trigger, not a summary of the body.
+4. **Name the boundary.** When a sibling skill covers nearby ground, end with a short negative trigger: "Not for editing Excel formulas (use spreadsheet-editor)." This is the cheapest fix for over-triggering between overlapping skills.
+5. **Stay concise.** A few sentences to a short paragraph. Hard limit: 1024 chars.
 
 ### Before / after
 

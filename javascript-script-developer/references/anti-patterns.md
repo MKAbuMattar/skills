@@ -97,15 +97,21 @@ Bad: top-level `await` in a file that's also `import`-ed elsewhere — the impor
 Good: wrap the script's runtime work in `main()` and gate it on whether the file was the entry:
 
 ```js
-const isEntry = process.argv[1] === fileURLToPath(import.meta.url);
+const isEntry =
+  process.argv[1] !== undefined &&
+  realpathSync(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isEntry) {
   main()
-    .then((c) => process.exit(c ?? 0))
+    .then((c) => (process.exitCode = c ?? 0))
     .catch((e) => {
       console.error(e);
-      process.exit(1);
+      process.exitCode = 1;
     });
 }
+```
+
+`realpathSync` matters: installed through an npm `bin` symlink, `argv[1]` is the link's
+path while `import.meta.url` is the real file, so a plain comparison never runs `main()`.
 ```
 
 ## `npm install` without a lockfile commit
@@ -119,12 +125,6 @@ Good: commit `package-lock.json` (or `pnpm-lock.yaml`, `yarn.lock`, `bun.lockb`)
 Bad: `npm i axios` for a single `fetch`. Adds a dep.
 
 Good: use the global `fetch` (Node 18+). Same API as the browser. Reach for `axios` / `got` only if you need multipart, retries, interceptors, or cookie jars.
-
-## Unhandled promise rejection without a process listener
-
-Bad: a script that handles its own errors but has no `process.on("unhandledRejection", ...)`. A thrown error in a forgotten `.then` callback silently kills the process.
-
-Good: register the listener at the top of the file, log the failure, exit non-zero.
 
 ## Sync `child_process.execSync` blocking
 

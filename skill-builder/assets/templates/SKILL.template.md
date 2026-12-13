@@ -22,17 +22,11 @@ metadata:
 2. {{STEP_2}}
 3. {{STEP_3}}
 
-## Top gotchas
+## Gotchas
 
 - {{NON_OBVIOUS_FACT_1}}
 - {{NON_OBVIOUS_FACT_2}}
 
-## What you DO
+## Done when
 
-1. {{IMPERATIVE_1}}
-2. {{IMPERATIVE_2}}
-
-## What you do NOT do
-
-- {{ANTI_1}}
-- {{ANTI_2}}
+- {{CONCRETE_COMPLETION_CRITERION}}

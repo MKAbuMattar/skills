@@ -192,7 +192,7 @@ check_cross_platform_flags() {
     code_only "$1" | grep -qE '\breadlink[[:space:]]+(-[a-zA-Z]*f|--canonicalize)' && issues+=("readlink -f (not on macOS)")
     code_only "$1" | grep -qE '\bdate[[:space:]]+-d[[:space:]]' && issues+=("date -d (GNU-only)")
     code_only "$1" | grep -qE '\bmktemp[[:space:]]+--suffix' && issues+=("mktemp --suffix (GNU-only)")
-    code_only "$1" | grep -qE "\bsed[[:space:]]+-i[[:space:]]+['\"]" && issues+=("sed -i (use sed -i'' -e for portability)")
+    code_only "$1" | grep -qE "\bsed[[:space:]]+-i[[:space:]]+['\"]" && issues+=("sed -i (use sed -i.bak -e ... && rm file.bak)")
     code_only "$1" | grep -qE '\bxargs[[:space:]]+(--no-run-if-empty|-r[[:space:]])' && issues+=("xargs -r / --no-run-if-empty (GNU-only)")
     code_only "$1" | grep -qE '\bfind[[:space:]]+[^|]*-printf' && issues+=("find -printf (GNU-only)")
 

@@ -101,7 +101,7 @@ metadata:
 
 ## Required structure
 
-<!-- Minimal canonical example. Do not omit hard requirements. -->
+<!-- Minimal canonical example. Say why each hard requirement exists. -->
 
 \`\`\`
 <MINIMAL_WORKING_EXAMPLE>
@@ -120,20 +120,16 @@ metadata:
 - \`scripts/<FILE>\` — <PURPOSE_AND_WHEN_TO_RUN>.
 - \`references/<TOPIC>.md\` — load when <CONDITION>.
 
-## Top gotchas (always inline — do not skip)
+## Gotchas
 
-- **<GOTCHA_1>** — <CONCRETE_EXAMPLE_AND_FIX>.
-- **<GOTCHA_2>** — <CONCRETE_EXAMPLE_AND_FIX>.
+<!-- Highest-signal section: corrections to mistakes the agent makes untold. -->
 
-## What you DO
+- **<GOTCHA_1>.** <CONCRETE_EXAMPLE_AND_FIX>.
+- **<GOTCHA_2>.** <CONCRETE_EXAMPLE_AND_FIX>.
 
-1. <IMPERATIVE_1>.
-2. <IMPERATIVE_2>.
+## Done when
 
-## What you do NOT do
-
-- <ANTI_PATTERN_1>.
-- <ANTI_PATTERN_2>.
+- <CONCRETE_COMPLETION_CRITERION>.
 EOF
 }
 

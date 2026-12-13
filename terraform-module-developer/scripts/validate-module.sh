@@ -5,8 +5,8 @@
 #
 # Checks (each pass = 1 point, total / 14 → percent):
 #   1.  Module path exists and is a directory
-#   2.  File count is exactly 9
-#   3.  Directory count is exactly 2 (root + wrappers/)
+#   2.  File count is exactly 9 (an optional tests/ directory is ignored)
+#   3.  Directory count is exactly 2 (root + wrappers/, tests/ ignored)
 #   4.  All 5 root files present (main.tf, variables.tf, outputs.tf, versions.tf, README.md)
 #   5.  All 4 wrapper files present (wrappers/{main,variables,outputs,versions}.tf)
 #   6.  No `list(any)` or `map(any)` in root variables.tf
@@ -51,7 +51,8 @@ mark_fail() { report+=("✗ $1${2:+ — $2}"); }
 mark_pass "module path exists"
 
 # 2. File count
-file_count="$(find "$MODULE" -maxdepth 2 -type f | wc -l | tr -d ' ')"
+# tests/ holds *.tftest.hcl (references/module-testing.md) and is not part of the 9-file shape.
+file_count="$(find "$MODULE" -maxdepth 2 -path "$MODULE/tests" -prune -o -type f -print | wc -l | tr -d ' ')"
 if [[ "$file_count" -eq 9 ]]; then
   mark_pass "file count = 9"
 else
@@ -59,7 +60,7 @@ else
 fi
 
 # 3. Directory count
-dir_count="$(find "$MODULE" -maxdepth 2 -type d | wc -l | tr -d ' ')"
+dir_count="$(find "$MODULE" -maxdepth 2 -path "$MODULE/tests" -prune -o -type d -print | wc -l | tr -d ' ')"
 if [[ "$dir_count" -eq 2 ]]; then
   mark_pass "directory count = 2"
 else

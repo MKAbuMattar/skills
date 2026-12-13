@@ -1,6 +1,6 @@
 # Package managers (TypeScript)
 
-Load this on the first run to capture the user's preferred Node.js package manager. Same as the JavaScript version, with a few TypeScript-specific notes.
+Load this when a script needs packages. The repo's lockfile decides; with no lockfile, use a preference saved in memory, or ask once and save the answer.
 
 ## Detection (same as JS)
 
@@ -10,7 +10,7 @@ Check the project root for a lockfile:
 | ------------------- | ------- |
 | `pnpm-lock.yaml`    | pnpm    |
 | `yarn.lock`         | yarn    |
-| `bun.lockb`         | bun     |
+| `bun.lock` / `bun.lockb` | bun (text `bun.lock` is the default since Bun 1.2) |
 | `package-lock.json` | npm     |
 
 ## Required dev dependencies for any TS script

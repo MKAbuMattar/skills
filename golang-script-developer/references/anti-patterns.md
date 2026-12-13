@@ -138,7 +138,7 @@ Good: return an error. Let `main` call `os.Exit`.
 
 Bad: `time.Sleep(1 * time.Second)` to wait for async work. Flaky and slow.
 
-Good: `eventually` patterns with channels or `testing/synctest` (Go 1.24+ experimental). Or pass a clock interface and tick it manually.
+Good: `eventually` patterns with channels or `testing/synctest` (experimental in Go 1.24, stable in 1.25). Or pass a clock interface and tick it manually.
 
 ## `strings.Title` (deprecated)
 

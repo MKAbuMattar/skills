@@ -121,36 +121,26 @@ Use the `cause` option (Node 16.9+) when wrapping a lower-level error so the cha
 
 ```js
 main()
-  .then((code) => process.exit(code ?? 0))
+  .then((code) => {
+    process.exitCode = code ?? 0;
+  })
   .catch((err) => {
-    if (err.exitCode != null) {
-      log.error(err.message);
-      process.exit(err.exitCode);
-    }
-    log.error("unexpected:", err);
-    process.exit(1);
+    log.error(err.exitCode != null ? err.message : `unexpected: ${err.stack}`);
+    process.exitCode = err.exitCode ?? 1;
   });
 ```
 
-Add process-level handlers as belt-and-suspenders:
-
-```js
-process.on("unhandledRejection", (reason) => {
-  log.error("unhandled rejection:", reason);
-  process.exit(1);
-});
-process.on("uncaughtException", (err) => {
-  log.error("uncaught exception:", err);
-  process.exit(1);
-});
-```
+Set `process.exitCode` rather than calling `process.exit()`: `exit()` ends the process
+at once and can drop stdout still queued for a pipe. Since Node 15 an unhandled rejection
+already crashes the process with exit 1, so a `process.on("unhandledRejection")` handler
+is only worth adding to customize the message.
 
 ## Filesystem with `node:fs/promises`
 
 Use the promise API. Avoid the sync API except for tiny one-shot reads at startup (e.g., reading a config file before `main` runs).
 
 ```js
-import { readFile, writeFile, mkdir, stat } from "node:fs/promises";
+import { readFile, writeFile, mkdir, rename } from "node:fs/promises";
 import { join, dirname } from "node:path";
 
 // Read JSON

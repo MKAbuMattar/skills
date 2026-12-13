@@ -4,16 +4,18 @@ Load this on the first run of a session that requires non-stdlib packages.
 
 ## Behavior
 
-1. Check if a package manager preference is already saved in user memory.
-2. If not, ask the user once which they prefer:
+1. If the repo has a lockfile, it decides: `uv.lock` (uv), `poetry.lock` (poetry),
+   `Pipfile.lock` (pipenv), `pdm.lock` (pdm), `environment.yml` (conda).
+2. Otherwise use a preference saved in user memory.
+3. Otherwise ask the user once which they prefer:
    - **`uv`** — fast Rust-based installer (`uv pip install <pkg>` or `uv add` for projects)
    - **`pip`** — standard pip (`pip install <pkg>`)
    - **`poetry`** — `pyproject.toml`-based (`poetry add <pkg>`)
    - **`pipenv`** — `Pipfile`-based (`pipenv install <pkg>`)
    - **`conda`** — Anaconda/Miniconda (`conda install <pkg>`)
    - **`pdm`** — PEP 582 / `pyproject.toml` (`pdm add <pkg>`)
-3. Save the answer to user memory so future sessions skip the question.
-4. Use the chosen manager's syntax in every install command, README snippet, comment, and `# Prerequisites` block of generated scripts.
+4. Save the answer to user memory so future sessions skip the question.
+5. Use the chosen manager's syntax in every install command, README snippet, comment, and `# Prerequisites` block of generated scripts.
 
 ## Install commands
 

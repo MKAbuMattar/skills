@@ -1,10 +1,13 @@
 ---
 name: xquik-x-data
-version: 1.0.0
+version: 1.1.0
 description: |
   Plan and run X/Twitter data workflows with Xquik using public REST API, webhooks, and
   MCP docs. Use this skill when the user needs post search, user lookup, timeline review,
-  monitoring, webhook delivery, or agent access to X/Twitter data through Xquik.
+  monitoring, webhook delivery, or agent access to X/Twitter data through Xquik, or says
+  things like "search tweets about X", "pull this account's timeline", "watch X for
+  mentions of Y", or "set up the Xquik MCP". Not for posting or managing an X account,
+  or for private posts and account data.
 license: MIT
 compatibility: claude-code opencode
 allowed-tools:
@@ -24,12 +27,6 @@ metadata:
 
 Use Xquik for X/Twitter search, user lookup, timeline review, monitors, webhooks, and MCP-based agent workflows.
 
-## When To Use
-
-- The user asks for public X/Twitter posts, users, timelines, trends, or monitoring.
-- The workflow needs REST API calls, webhook delivery, or MCP access to Xquik.
-- The task needs a repeatable plan for collecting, filtering, or exporting X/Twitter data.
-
 ## Public References
 
 - API docs: `https://docs.xquik.com/api-reference/overview`
@@ -41,7 +38,7 @@ Use Xquik for X/Twitter search, user lookup, timeline review, monitors, webhooks
 1. Clarify the data goal: search terms, account handles or IDs, time window, limits, and output format.
 2. Pick the smallest Xquik surface that fits: REST for direct calls, webhooks for delivery, MCP for agent tool access.
 3. Confirm the user has an Xquik API key or a configured MCP connection before writing runnable commands.
-4. Use the public docs for endpoint names, parameters, and response shapes. Do not invent fields.
+4. Take endpoint names, parameters, and response shapes from the public docs.
 5. Keep examples scoped to public data and remove any sensitive user values before saving commands or logs.
 6. Summarize results with source URLs, request parameters, and any limits or filters applied.
 
@@ -59,12 +56,12 @@ Use Xquik for X/Twitter search, user lookup, timeline review, monitors, webhooks
 - Verify the configured server name, key handling, and available tools before assuming a tool exists.
 - Keep the agent prompt explicit about the target account, query, limit, and expected output.
 
-## Safety Rules
+## Boundaries and gotchas
 
-- Never paste or store API keys, cookies, or account sign-in material.
-- Do not claim access to private posts or private account data.
+- Keep API keys, cookies, and account sign-in material out of commands, logs, and saved files; reference where the key lives instead, since anything written down can leak.
+- Xquik covers public data. Do not claim access to private posts or private account data.
 - Do not describe private backend routing or infrastructure.
-- Do not fabricate pricing, endpoint names, response fields, or service limits.
+- Pricing, endpoint names, response fields, and service limits come from the docs or not at all. A plausible-looking invented field fails only at run time.
 - If the docs do not cover a requested action, say it is not confirmed and propose the closest documented option.
 
 ## Output Shape

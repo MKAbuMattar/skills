@@ -1,15 +1,16 @@
 ---
 name: python-script-developer
-version: 1.0.0
+version: 1.1.0
 description: |
   Write production-ready Python CLI tools, automation scripts, and batch file processors
   with type hints, structured `logging` (never `print` for diagnostics), `argparse`
   interfaces, `pathlib` for filesystem work, specific exception handling, and
   cross-platform support (Linux, macOS, Windows). Use this skill whenever the user asks to
   create a Python script, `.py` utility, CLI tool, automation, batch processor, or data
-  pipeline — including casual phrasings like "write a python script that ...", "automate
-  this in python", "I need a small tool", or "give me a one-off processor". Also use when
-  reviewing or hardening an existing Python script.
+  pipeline, including casual phrasings like "write a python script that ...", "automate
+  this in python", "I need a small tool", "a quick py script to parse this", or "give me
+  a one-off processor". Also use when reviewing or hardening an existing Python script.
+  Not for a library package, a web service, or a notebook.
 license: MIT
 compatibility: claude-code opencode
 allowed-tools:
@@ -27,24 +28,17 @@ metadata:
 
 # Python Script Developer
 
-Production-ready Python. Type-hinted + logged + argparsed + pathlib + specific exceptions.
+Production-ready Python scripts: type-hinted, logged, argparsed, `pathlib` throughout, and
+specific exceptions mapped to exit codes.
 
-## When to use
+## Skeleton
 
-- The user asks for any `.py` script, CLI tool, automation, or batch processor.
-- The user wants to harden, refactor, or review an existing Python script.
-- A task chain ends in "and put it in a python script".
-
-## Required structure
-
-Every script you write starts from this skeleton. Do not omit type hints, the `if __name__ == '__main__'` guard, or the `sys.exit(main())` pattern.
+Every new script has this shape. `main()` returns the exit code so it can be tested and
+imported; only the guard calls `sys.exit`.
 
 ```python
 #!/usr/bin/env python3
-"""<one-line description>.
-
-<longer description if needed>
-"""
+"""<one-line description>."""
 from __future__ import annotations
 
 import argparse
@@ -80,6 +74,8 @@ def main() -> int:
     except FileNotFoundError as e:
         logger.error("File not found: %s", e)
         return 1
+    except KeyboardInterrupt:
+        return 130
     except Exception:
         logger.exception("Unexpected error")
         return 2
@@ -89,61 +85,50 @@ if __name__ == "__main__":
     sys.exit(main())
 ```
 
+The opinionated choices, each for a reason: `logging` for diagnostics so they can be
+silenced and stay off stdout, and `print` only for the script's real output; `argparse`
+over raw `sys.argv`; `pathlib.Path` over `os.path` and string-joined paths; a specific
+exception per failure mode, each mapped to its own exit code (1 generic, 2 bad input,
+3 permission, 130 interrupted). When editing an existing script, match its conventions.
+
 ## Workflow
 
-1. **Confirm the package manager.** If the script imports anything outside the standard library, install commands must use the user's preferred manager. See `references/package-managers.md` — read it on the first run to capture the preference, then save it to user memory so future runs skip the question.
-2. **Pick a starting template** from `assets/templates/`:
-   - `script.template.py` — basic single-purpose script.
-   - `cli-tool.template.py` — multi-subcommand CLI.
-   - `file-processor.template.py` — batch processing.
-3. **Apply patterns** from `references/patterns.md` for any non-obvious case (custom exceptions, dataclass validation, subcommands, structured logging, progress bars).
-4. **Validate the result.** Run `python3 scripts/validate-script.py <your-script.py>` — it AST-parses the script and checks shebang, docstrings, type hints, main guard, logging, pathlib, argparse, and error handling. Aim for 100%.
-5. **Cross-check `references/anti-patterns.md`** — especially `os.path` vs `pathlib`, bare `except`, missing `__main__` guard, and hardcoded values.
-6. **For cross-platform scripts**, load `references/cross-platform.md` and apply the rules (signals, paths, console colors, executable suffixes).
-7. **Generate man-page-style docs** using the template in `references/documentation.md` — either inline or as `<script>.md` next to the file.
+1. If the script needs third-party packages, pick the installer: a lockfile in the repo
+   decides (`uv.lock`, `poetry.lock`, `Pipfile.lock`, `pdm.lock`, `environment.yml`);
+   otherwise a preference saved in memory; otherwise ask once and save the answer.
+   `references/package-managers.md` has the commands and the PEP 723 inline-dependency
+   header, the default for a standalone script.
+2. Copy the closest template from `assets/templates/`: `script.template.py` (single
+   purpose), `cli-tool.template.py` (subcommands), `file-processor.template.py` (batch,
+   parallel, progress). `assets/examples/csv-analyzer.py` is a complete worked script.
+3. Load `references/patterns.md` for custom exceptions, dataclass validation, subcommands,
+   logging setup, atomic writes, progress bars, and config from env.
+4. Load `references/cross-platform.md` when the script must run on Windows or macOS too.
+5. Load `references/anti-patterns.md` when reviewing or hardening an existing script.
+6. Write man-page-style reference docs, inline or as a sibling `<script>.md`, from
+   `references/documentation.md`.
+7. Done when `python3 scripts/validate-script.py <script.py>` scores 90% or more. It
+   AST-parses the file and checks shebang, docstrings, type hints, main guard, logging,
+   pathlib, argparse, and exception handling. Fix what it flags; after two rounds, report
+   any remaining failure with the reason it is deliberate.
 
-## Available resources
+## Gotchas
 
-- `assets/templates/{script,cli-tool,file-processor}.template.py` — starting points.
-- `assets/examples/csv-analyzer.py` — full-featured reference implementation.
-- `scripts/validate-script.py` — score a script against the checklist (run after writing).
-- `references/patterns.md` — load when implementing argparse/logging/error/file/dataclass patterns.
-- `references/anti-patterns.md` — load when reviewing or rewriting an existing script.
-- `references/cross-platform.md` — load when targeting macOS or Windows alongside Linux.
-- `references/documentation.md` — load when generating script reference docs.
-- `references/package-managers.md` — load on first run to capture the user's preferred installer.
-
-## Top gotchas (always inline — do not skip)
-
-- **`pathlib.Path`, never `os.path`.** `Path(__file__).resolve().parent / "config.yaml"`, not `os.path.join(...)`.
-- **`logging`, never `print`** for diagnostics. `print` is only for the script's structured _output_.
-- **No bare `except:`.** Always catch a specific exception. Use `except Exception:` only at the very top of `main()` with `logger.exception(...)`.
-- **`argparse`, never raw `sys.argv`** parsing.
-- **`if __name__ == "__main__": sys.exit(main())`** — return exit codes from `main()` instead of calling `sys.exit` from anywhere inside.
-- **Always add type hints** to function signatures (`def f(x: int) -> str:`). They double as documentation and let `mypy` find bugs.
-- **`with` for every file/lock/socket** — no manual `f.close()`.
-- **Atomic writes:** write to `tmp.with_suffix(".tmp")` then `Path.replace(target)` so partial writes can't corrupt the destination.
-
-## What you DO
-
-1. Start every script from `assets/templates/`.
-2. Add type hints to every function (args and return).
-3. Use `argparse` with explicit `type=Path` for file/directory args.
-4. Use `logging` at module scope; let `--verbose` flip the level to `DEBUG`.
-5. Use `pathlib.Path` for all filesystem work.
-6. Catch specific exceptions and map them to distinct exit codes (1 = generic, 2 = bad input, 3 = permission, 130 = SIGINT, etc.).
-7. Use Google-style or NumPy-style docstrings on public functions.
-8. Use context managers (`with`) for files, locks, sockets, temp files.
-9. Show progress with `tqdm` for any loop that may take more than a couple of seconds.
-10. Run `scripts/validate-script.py` on the result; iterate until ≥ 90%.
-11. Generate man-page-style reference docs (`references/documentation.md`).
-
-## What you do NOT do
-
-- Use `os.path`, `os.system`, `os.popen`, or string-concatenated paths.
-- Use bare `except:` or swallow exceptions with `pass`.
-- Print debug info — use `logger.debug(...)`.
-- Hardcode values that should come from env vars, config, or args.
-- Write top-level execution code without a `__main__` guard.
-- Skip docstrings on public functions.
-- Use deprecated stdlib (`optparse`, `imp`) or unpinned third-party deps.
+- `from __future__ import annotations` makes `int | None` legal in annotations on 3.9,
+  but not at runtime: a type alias, `isinstance`, or `cast` with `X | Y` raises
+  `TypeError` before 3.10. Use `Optional` / `Union` there.
+- `open()` and `read_text()` default to the locale encoding, which is cp1252 on many
+  Windows machines. Pass `encoding="utf-8"` every time.
+- Writing CSV without `newline=""` gives `\r\r\n` line endings on Windows.
+- `KeyboardInterrupt` is not an `Exception`; catch it on its own and return 130. A bare
+  `except:` also swallows it and `SystemExit`.
+- Atomic write: write a temp file beside the target, then `tmp.replace(target)`. A temp
+  file in `/tmp` can be on another filesystem, where the rename fails.
+- `subprocess.run([...], check=True)` with an argument list. `shell=True` or `os.system`
+  with user-controlled input is command injection.
+- `signal.SIGHUP` does not exist on Windows; guard with `hasattr(signal, "SIGHUP")`.
+- Log with `%` args (`logger.info("got %s", x)`), not f-strings, so filtered levels skip
+  the formatting.
+- `logging.basicConfig` does nothing once the root logger has handlers, which happens
+  if anything calls a module-level `logging.info()` first. Pass `force=True` to reset.
+- Use `shutil.which("git")` to find executables; it resolves `git.exe` on Windows.

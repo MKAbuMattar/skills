@@ -6,7 +6,7 @@ Load this for the "what makes this so obviously AI" pass. This is the step that 
 
 The first rewrite removes the surface patterns (AI vocabulary, em-dashes, copula avoidance). What survives is subtler: rhythm that's still too tidy, named sources that read like plausible placeholders, closers that lean slogan-y, "balanced" takes that sound algorithmic. The audit pass catches those.
 
-If you skip the audit, your rewrite will pass a casual read but fail a careful one. The user will paste it back and say "it still sounds like ChatGPT" — and they'll be right.
+Run it once per piece. A second or third audit pass rarely finds anything the first honest one missed.
 
 ## How to run the loop
 
@@ -25,7 +25,7 @@ Then answer honestly. Be specific. The honest answer is rarely "nothing". Common
 - The piece feels surveyed rather than lived-in — no specific lived detail, no "I noticed this", just summaries of what's known.
 - Casual phrases were replaced by their slightly-formal cousins ("kind of" → "somewhat", "stuff" → "things").
 
-Aim for **2-4 specific bullets**. "Looks fine to me" is not an audit. If you genuinely can't find anything, push harder for one minute before giving up.
+Usually 2-4 specific bullets. "Looks fine to me" is not an audit, but neither is a finding invented to fill the quota: if nothing real remains, say so.
 
 Then ask:
 
@@ -50,7 +50,7 @@ The good audit names specific paragraphs / sentences and explains *why* they rea
 For each finding, do one of:
 
 - **Cut it.** The sentence was scaffolding; remove it.
-- **Ground it.** Replace plausible-sounding placeholders with real specifics — or with honest "in my experience" framing instead of false attribution.
+- **Ground it.** Replace plausible-sounding placeholders with specifics the source or the user actually supplied, or drop the attribution. Never invent a source to fill the gap.
 - **Roughen it.** Even out the rhythm by inserting a short sentence into a long-paragraph block, or a long one into a short-paragraph block.
 - **Pick a side.** If the piece is balanced when it should lean, lean.
 - **Cool the closer.** If the last sentence is slogan-y, replace with something quieter.

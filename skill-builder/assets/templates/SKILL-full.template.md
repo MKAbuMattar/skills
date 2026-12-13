@@ -20,7 +20,7 @@ metadata:
 
 ## Required structure
 
-The minimal canonical example. Do not omit {{HARD_REQUIREMENTS}}.
+The minimal canonical example. {{HARD_REQUIREMENTS}} are required because {{REASON}}.
 
 ```{{LANGUAGE}}
 {{MINIMAL_WORKING_EXAMPLE}}
@@ -30,7 +30,7 @@ The minimal canonical example. Do not omit {{HARD_REQUIREMENTS}}.
 
 1. **{{STEP_1_TITLE}}.** {{DESCRIPTION_AND_EXPLICIT_LOAD_TRIGGER_FOR_REFERENCE_FILE_IF_ANY}}
 2. **{{STEP_2_TITLE}}.** {{DESCRIPTION}}
-3. **Validate the result.** Run `{{VALIDATOR_COMMAND}}` and aim for ≥ {{TARGET_SCORE}}%.
+3. **{{STEP_3_TITLE}}.** {{DESCRIPTION}}
 4. **{{STEP_4_TITLE}}** — load `references/{{TOPIC}}.md` if {{CONDITION}}.
 5. **{{STEP_5_TITLE}}.** {{DESCRIPTION}}
 
@@ -42,22 +42,15 @@ The minimal canonical example. Do not omit {{HARD_REQUIREMENTS}}.
 - `references/{{TOPIC_1}}.md` — load when {{CONDITION_1}}.
 - `references/{{TOPIC_2}}.md` — load when {{CONDITION_2}}.
 
-## Top gotchas (always inline — do not skip)
+## Gotchas
 
-- **{{GOTCHA_1_HEADLINE}}** — {{CONCRETE_EXAMPLE_AND_FIX}}.
-- **{{GOTCHA_2_HEADLINE}}** — {{CONCRETE_EXAMPLE_AND_FIX}}.
-- **{{GOTCHA_3_HEADLINE}}** — {{CONCRETE_EXAMPLE_AND_FIX}}.
+<!-- Highest-signal section. Corrections to mistakes the agent makes without being told. -->
 
-## What you DO
+- **{{GOTCHA_1_HEADLINE}}.** {{CONCRETE_EXAMPLE_AND_FIX}}.
+- **{{GOTCHA_2_HEADLINE}}.** {{CONCRETE_EXAMPLE_AND_FIX}}.
+- **{{GOTCHA_3_HEADLINE}}.** {{CONCRETE_EXAMPLE_AND_FIX}}.
 
-1. {{IMPERATIVE_1}}.
-2. {{IMPERATIVE_2}}.
-3. {{IMPERATIVE_3}}.
-4. Run `{{VALIDATOR_COMMAND}}` on the result; iterate until ≥ {{TARGET_SCORE}}%.
-5. Generate {{ARTIFACT_TYPE}} using {{REFERENCE_OR_TEMPLATE}}.
+## Done when
 
-## What you do NOT do
-
-- {{ANTI_PATTERN_1}}.
-- {{ANTI_PATTERN_2}}.
-- {{ANTI_PATTERN_3}}.
+- `{{VALIDATOR_COMMAND}}` passes. On failure, fix what it names and rerun, up to 3 times.
+- {{CONCRETE_COMPLETION_CRITERION}}.
