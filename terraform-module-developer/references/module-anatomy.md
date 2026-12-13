@@ -248,13 +248,12 @@ Identical to root `versions.tf`. Don't drift.
 | Iterator name       | `<block>_cfg`                  | `rule_cfg`, `tag_cfg`         |
 | Hyphens in resource | become underscores in prefix   | `vpc-subnet` → `vpc_subnet`   |
 | Output names        | `<prefix>_<attribute>`         | `vpc_subnet_id`               |
-| Wrapper variables   | `defaults` + `items` (only)    | both `any`, both `{}` default |
+| Wrapper variables   | `defaults` + `items` (only)    | both typed, both `{}` default |
 
 ## File count check
 
 ```bash
-find <module-path> -maxdepth 2 -type f | wc -l   # → 9
-find <module-path> -maxdepth 2 -type d | wc -l   # → 2 (root + wrappers/)
+bash scripts/validate-module.sh <module-path>   # checks 9 files / 2 dirs, ignoring tests/
 ```
 
 If those don't match, the module is the wrong shape. Don't ship it.

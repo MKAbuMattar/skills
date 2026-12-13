@@ -10,6 +10,7 @@
  *   status   Show current status
  */
 import { parseArgs } from "node:util";
+import { realpathSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import process from "node:process";
 
@@ -37,12 +38,15 @@ const log = {
   debug: (...a: readonly unknown[]): void => {
     if (verbose) process.stderr.write(`[debug] ${a.join(" ")}\n`);
   },
-  info: (...a: readonly unknown[]): void =>
-    process.stderr.write(`[info] ${a.join(" ")}\n`),
-  warn: (...a: readonly unknown[]): void =>
-    process.stderr.write(`[warn] ${a.join(" ")}\n`),
-  error: (...a: readonly unknown[]): void =>
-    process.stderr.write(`[error] ${a.join(" ")}\n`),
+  info: (...a: readonly unknown[]): void => {
+    process.stderr.write(`[info] ${a.join(" ")}\n`);
+  },
+  warn: (...a: readonly unknown[]): void => {
+    process.stderr.write(`[warn] ${a.join(" ")}\n`);
+  },
+  error: (...a: readonly unknown[]): void => {
+    process.stderr.write(`[error] ${a.join(" ")}\n`);
+  },
 } as const;
 
 // ---------- subcommands ----------
@@ -157,16 +161,23 @@ async function main(): Promise<number> {
 
 // ---------- entrypoint ----------
 
-const isEntry = process.argv[1] === fileURLToPath(import.meta.url);
+// realpath: an npm bin symlink puts the link's path in argv[1], not this file's.
+const isEntry =
+  process.argv[1] !== undefined &&
+  realpathSync(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isEntry) {
+  // exitCode, not exit(): exit() can drop stdout still queued for a pipe.
   main()
-    .then((code) => process.exit(code ?? 0))
+    .then((code) => {
+      process.exitCode = code;
+    })
     .catch((err: unknown) => {
       if (err instanceof ScriptError) {
         log.error(err.message);
-        process.exit(err.exitCode);
+        process.exitCode = err.exitCode;
+        return;
       }
       log.error("unexpected:", err instanceof Error ? err.stack : err);
-      process.exit(1);
+      process.exitCode = 1;
     });
 }

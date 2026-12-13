@@ -8,7 +8,7 @@ Don't follow a rigid heuristic checklist that you tick through. The codebase wil
 
 ## Use the harness's exploration mechanism
 
-If the harness offers a sub-agent for read-only codebase walking, use it — that's the cheapest way to scan a wide area without polluting the main context. Different harnesses have different names for this (sub-agent, search agent, exploration tool); use whatever's available.
+On a wide codebase, a read-only search subagent is the cheapest way to scan a large area without filling the main context; on a small one, direct reads are faster. Different harnesses have different names for this (sub-agent, search agent, exploration tool); use whatever's available.
 
 If no sub-agent mechanism is available, walk the codebase directly with file-listing, grep, and reads. Be selective — read entry points, modules with the most call sites (high coupling), and places the user already flagged.
 

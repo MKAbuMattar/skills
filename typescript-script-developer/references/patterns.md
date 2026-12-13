@@ -112,11 +112,10 @@ class UsageError extends ScriptError {
 class InputError extends ScriptError {
   readonly kind = "input" as const;
   readonly exitCode = 3;
-  constructor(
-    message: string,
-    readonly path: string,
-  ) {
+  readonly path: string;
+  constructor(message: string, path: string) {
     super(message);
+    this.path = path;
   }
 }
 
@@ -139,14 +138,17 @@ function isScriptError(e: unknown): e is AnyScriptError {
 }
 
 main()
-  .then((code) => process.exit(code ?? 0))
+  .then((code) => {
+    process.exitCode = code;
+  })
   .catch((err: unknown) => {
     if (isScriptError(err)) {
       log.error(err.message);
-      process.exit(err.exitCode);
+      process.exitCode = err.exitCode;
+      return;
     }
     log.error("unexpected:", err instanceof Error ? err.stack : err);
-    process.exit(1);
+    process.exitCode = 1;
   });
 ```
 

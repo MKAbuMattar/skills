@@ -1,6 +1,6 @@
 # Package managers
 
-Load this on the first run to capture the user's preferred Node.js package manager. Save the answer to user memory so future runs skip the question.
+Load this when a script needs third-party packages. The repo's lockfile decides; with no lockfile, use a preference saved in memory, or ask once and save the answer.
 
 ## Detection
 
@@ -10,7 +10,7 @@ Check the project root for a lockfile, in this order:
 | ------------------- | ------- |
 | `pnpm-lock.yaml`    | pnpm    |
 | `yarn.lock`         | yarn    |
-| `bun.lockb`         | bun     |
+| `bun.lock` / `bun.lockb` | bun (text `bun.lock` is the default since Bun 1.2) |
 | `package-lock.json` | npm     |
 | (none)              | ask     |
 

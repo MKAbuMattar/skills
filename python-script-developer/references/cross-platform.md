@@ -35,7 +35,7 @@ OS = detect_os()
 | File permissions   | Avoid `os.chmod()` with Unix-only modes. Use `stat` constants. Windows ignores most modes.   |
 | Subprocess         | `subprocess.run([...], check=True, shell=False)`. Adjust executable names per OS.            |
 | Executables        | `shutil.which("git")` finds `git` or `git.exe` correctly.                                    |
-| Signals            | `SIGTERM` / `SIGHUP` don't exist on Windows. Guard with `hasattr(signal, "SIGTERM")`.        |
+| Signals            | `SIGHUP` doesn't exist on Windows, and `SIGTERM` is defined but never delivered by the OS. Guard with `hasattr(signal, "SIGHUP")`. |
 | Console colors     | Check `sys.stdout.isatty()` and respect `NO_COLOR`. On Windows, `colorama.init()` if needed. |
 | Newlines in text   | Use `"\n"` for portable text files. Use `os.linesep` only for OS-native output.              |
 

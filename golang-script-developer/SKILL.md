@@ -1,19 +1,19 @@
 ---
 name: golang-script-developer
-version: 1.0.0
+version: 1.1.0
 description: |
   Write production-ready Go CLI tools, automation programs, and batch file processors with
-  idiomatic Go patterns — Go modules layout, the standard library flag package by default
-  (or cobra/urfave-cli for complex CLIs), structured logging via log/slog (Go 1.21+),
-  error wrapping with fmt.Errorf %w plus errors.Is/errors.As, context.Context for
-  cancellation and timeouts, signal.NotifyContext for graceful SIGINT/SIGTERM, distinct
-  exit codes per failure mode, embedded assets via //go:embed, race-detector-clean
-  concurrency with errgroup, and cross-platform / cross-compile support (GOOS/GOARCH) for
-  Linux, macOS, Windows. Targets Go 1.22 and above. Use this skill whenever the user asks
+  idiomatic Go patterns: Go modules layout, the standard library flag package by default
+  (or cobra/urfave-cli for complex CLIs), structured logging via log/slog, error wrapping
+  with fmt.Errorf %w plus errors.Is/errors.As, context.Context for cancellation,
+  signal.NotifyContext for graceful SIGINT/SIGTERM, distinct exit codes per failure mode,
+  //go:embed assets, race-free concurrency with errgroup, and cross-compile support
+  (GOOS/GOARCH) for Linux, macOS, Windows. Targets Go 1.22 and above. Use this skill whenever the user asks
   to create a Go / Golang script, .go program, single-binary CLI tool, automation, batch
-  processor, or data pipeline — including casual phrasings like 'write a go program that
+  processor, or data pipeline, including casual phrasings like 'write a go program that
   ...', 'automate this in golang', 'make me a go CLI', or 'I need a single-binary tool'.
-  Also use when reviewing or hardening an existing Go program.
+  Also use when reviewing or hardening an existing Go program. Not for a web server, an
+  HTTP API, or a database-backed service.
 license: MIT
 compatibility: claude-code opencode
 allowed-tools:
@@ -32,19 +32,15 @@ metadata:
 
 # Go Script Developer
 
-Production-ready Go. Modules layout + flag/cobra + log/slog + error wrapping with %w + context-aware cancellation + signal.NotifyContext + typed exit errors + errgroup concurrency + cross-compile single binaries.
+Production-ready Go CLIs: `flag` (or cobra), `log/slog`, `%w` error chains, context
+cancellation via `signal.NotifyContext`, typed exit errors, `errgroup` concurrency, and
+cross-compiled single binaries.
 
-## When to use
+## Skeleton
 
-- The user asks for any `.go` program, Go CLI, automation, single-binary tool, or batch processor.
-- The user wants to harden, refactor, or review an existing Go program.
-- A task chain ends in "and put it in a Go program".
-
-Skip this skill for: web servers (different shape — frameworks like `net/http` + `chi`), full applications with persistent storage (database-backed apps need their own architecture), or non-Go scripts (use the matching language skill).
-
-## Required structure
-
-Every program you write starts from this skeleton. Do not omit the typed exit error, `signal.NotifyContext`, or the separation between `main` and `run(ctx, args)`.
+Every new program has this shape. `main` only parses, wires signals, and maps errors to
+exit codes; `run(ctx, args)` does the work and returns an error, so it is testable and
+every `defer` in it runs.
 
 ```go
 // Package main implements <one-line description>.
@@ -122,77 +118,54 @@ func main() {
 }
 ```
 
+When editing an existing program, keep its CLI library, logger, and layout.
+
 ## Workflow
 
-1. **Confirm the Go version.** Default floor: Go 1.22. Bump to 1.23 if you need iterators or `range over func`. Set the floor in `go.mod`'s `go` directive.
-2. **Generate / verify `go.mod`** using `assets/templates/go.mod.template`. Module path is `github.com/<owner>/<repo>` by default.
-3. **Pick a starting template** from `assets/templates/`:
-   - `main.template.go` — single-file program.
-   - `cli-tool.template.go` — multi-subcommand CLI, dispatch by hand (no third-party dep).
-   - `file-processor.template.go` — batch processing with `errgroup` + bounded concurrency.
-4. **Apply patterns** from `references/patterns.md` for module layout, flag parsing, slog, error wrapping with `%w`, sentinel + typed errors, distinct exit codes, context cancellation, `signal.NotifyContext`, errgroup concurrency, `//go:embed`, atomic writes, env-var configs.
-5. **Validate the result.** Run `bash scripts/validate-script.sh <your-main.go>` — checks package doc, log/slog, `%w` wrapping, `errors.Is`/`errors.As`, `signal.NotifyContext`, context-as-parameter, exit-code constants, `path/filepath`, no `ioutil`, no `panic`, flag-based argv, `main`+`run` separation, stderr logging, no cgo. Aim for ≥ 90%.
-6. **Type-check + vet.** Run `go vet ./...` and `go build ./...` after writing. Add `golangci-lint run` for production code.
-7. **Cross-check `references/anti-patterns.md`** — especially `panic` for non-programmer errors, ignoring errors with `_`, `fmt.Errorf("...: %s", err)` instead of `%w`, missing `defer cancel()`, goroutine leaks, `path` vs `path/filepath`.
-8. **For cross-platform programs**, load `references/cross-platform.md` and apply the rules (build constraints, `runtime.GOOS`, `os.UserHomeDir`, signal differences).
-9. **For shipping**, load `references/build-and-distribution.md` — cross-compile matrix, `goreleaser`, embedded version info, multi-stage Dockerfiles, static binaries.
-10. **Generate man-page-style docs** using `references/documentation.md` — GoDoc on every export, plus a `README.md` reference.
+1. Set the Go floor in `go.mod` (default 1.22; 1.23 for range-over-func iterators),
+   starting from `assets/templates/go.mod.template`.
+2. Copy the closest template from `assets/templates/`: `main.template.go` (single file),
+   `cli-tool.template.go` (hand-dispatched subcommands, no dependency),
+   `file-processor.template.go` (`errgroup` with bounded concurrency).
+   `assets/examples/csv-analyzer/main.go` is a complete worked program (streaming CSV,
+   gzip, typed errors, running stats, JSON or text output).
+3. Load `references/patterns.md` for module layout, flag parsing, subcommands, slog,
+   sentinel and typed errors, exit codes, context, errgroup, `//go:embed`, atomic writes,
+   and env config.
+4. Load `references/cross-platform.md` for build constraints, `runtime.GOOS`, user dirs,
+   and Windows signal behavior; `references/build-and-distribution.md` for the
+   cross-compile matrix, goreleaser, version stamping, containers, and static binaries.
+5. Load `references/anti-patterns.md` when reviewing or hardening an existing program.
+6. Write GoDoc on exports and a man-page-style `README.md` from
+   `references/documentation.md`.
+7. Done when `go vet ./...` and `go build ./...` are clean and
+   `bash scripts/validate-script.sh <main.go>` scores 90% or more (package doc, slog,
+   `%w`, `errors.Is`/`As`, `NotifyContext`, ctx parameters, exit codes, `filepath`, no
+   `ioutil`, no `panic`, flag parsing, `main`/`run` split, stderr logging, no cgo). Add
+   `go test -race ./...` when there is concurrency. Fix what they flag; after two rounds,
+   report any remaining failure with the reason.
 
-## Available resources
+## Gotchas
 
-- `assets/templates/main.template.go` — single-file program with full main+run split.
-- `assets/templates/cli-tool.template.go` — multi-subcommand dispatch (no third-party dep).
-- `assets/templates/file-processor.template.go` — batch processing with `errgroup`.
-- `assets/templates/go.mod.template` — module file with `go 1.23` and the minimal dep set.
-- `assets/examples/csv-analyzer/main.go` — full reference implementation (CSV streaming, gzip, custom error types, Welford running stats, JSON/text output).
-- `scripts/validate-script.sh` — score a Go program against the checklist.
-- `references/patterns.md` — load when implementing flag parsing, slog, error wrapping, sentinel errors, exit codes, context, signals, errgroup, embed, atomic writes.
-- `references/anti-patterns.md` — load when reviewing or rewriting an existing Go program.
-- `references/cross-platform.md` — load when targeting Windows or macOS alongside Linux, or cross-compiling.
-- `references/build-and-distribution.md` — load when shipping (cross-compile, goreleaser, container images, static binaries).
-- `references/documentation.md` — load when generating man-page-style README + GoDoc.
-
-## Top gotchas (always inline — do not skip)
-
-- **Wrap errors with `%w`, never `%s` or `%v`.** `fmt.Errorf("read %q: %w", path, err)`. The `%w` keeps the chain unwrappable. `errors.Is` / `errors.As` only work on chains.
-- **`signal.NotifyContext` is the right shutdown primitive.** Don't roll your own `signal.Notify` channel. The context-based version cancels every `ctx`-aware operation in your program for free.
-- **`context.Context` as the first parameter, never on a struct field.** Functions take `ctx`; structs hold long-lived state. Holding a context on a struct is a Go-vet warning and a sign of a design problem.
-- **`path/filepath` for filesystem paths, `path` for URL/embed paths.** Different packages. `filepath.Join` uses `\\` on Windows.
-- **`defer cancel()` after every `context.WithCancel` / `WithTimeout`.** `go vet` flags missing ones. Without it, the parent context leaks resources.
-- **Define typed errors with `Unwrap()`.** Subclass with a struct that holds an exit code; in `main`, use `errors.As` to extract the code. Sentinel errors (`var ErrNotFound = errors.New("not found")`) for shape-less cases.
-- **`slog`, not `log`.** Stdlib has structured logging since 1.21. The plain `log` is for tiny scripts and stdlib internals.
-- **Goroutine leaks are bugs.** Every long-running goroutine respects `ctx.Done()`. No exceptions.
-- **`errgroup` for bounded concurrency**, not raw `sync.WaitGroup`. `errgroup.WithContext` cancels siblings on first error; `g.SetLimit(N)` caps concurrency.
-- **`//go:embed` files are paths relative to the source file**, with forward slashes. They don't follow OS conventions.
-- **`CGO_ENABLED=0` for portable static binaries.** Avoid cgo unless you really need it; it complicates cross-compile, increases binary size, and adds C-toolchain dependencies.
-- **`go.mod`'s `go` directive sets the language version.** Features like `range over func` (1.23) need the right version there. Don't assume — check.
-
-## What you DO
-
-1. Start every program from `assets/templates/`.
-2. Use `flag.NewFlagSet` (not `flag.Parse` directly on the global). Easier to test and reset.
-3. Use `log/slog` for structured logging. Set the level from `--verbose`.
-4. Wrap errors with `%w` at every layer boundary.
-5. Define typed `*exitError` with `Unwrap` and a `code int` field. Map distinct failures to distinct codes.
-6. Take `context.Context` as the first parameter on any function that does I/O or could block.
-7. Use `signal.NotifyContext` to wire SIGINT/SIGTERM into the context.
-8. Use `errgroup` for parallel work over a slice; cap with `SetLimit(N)`.
-9. Use `path/filepath` for filesystem paths; `path` only for URL/embed-style.
-10. Use `os.UserHomeDir`, `os.UserCacheDir`, `os.TempDir` instead of hardcoding paths.
-11. Run `go vet ./...` and `go build ./...` against every change.
-12. Pin the Go version floor in `go.mod`'s `go` directive.
-
-## What you do NOT do
-
-- Use `panic` for non-programmer errors. Return `error` and let `main` decide.
-- Use `_` to ignore errors. Handle them or document why with a comment.
-- Use `fmt.Errorf("...: %s", err)` to wrap — drops the chain.
-- Use `path.Join` for filesystem paths — breaks on Windows.
-- Use `init()` for fallible setup. Be explicit and call from `main`.
-- Use `interface{}`. Use `any` (since Go 1.18).
-- Use `ioutil` (deprecated since 1.16). Use `os.ReadFile` / `os.WriteFile` / `io.ReadAll`.
-- Skip `defer cancel()` after `context.WithTimeout`. `go vet` flags this.
-- Use `time.Sleep` to wait for async work in tests. Use channels or `eventually` patterns.
-- Embed `context.Context` on struct fields. Pass as the first parameter.
-- Use `os.Exit` from inside any function except `main`. Skips `defer`.
-- Add cgo dependencies casually. They wreck cross-compile and add C toolchain requirements.
+- `fmt.Errorf("...: %v", err)` breaks the chain; `errors.Is(err, context.Canceled)` in
+  `main` then misses an interrupt and exits 1 instead of 130. Wrap with `%w` at every
+  layer.
+- `os.Exit` skips deferred calls. Call it only in `main`, after `run` has returned.
+- `defer f.Close()` on a file you wrote discards the close error, which can be the only
+  sign the data never reached disk. Check `Close` (and `Sync` for atomic writes).
+- After the first Ctrl-C, `NotifyContext` keeps capturing the signal, so a second Ctrl-C
+  does nothing. Call `stop()` once `ctx` is done if a stuck shutdown should be killable.
+- `flag` stops at the first positional argument: `my-tool input.csv -v` treats `-v` as a
+  second positional. Document flags-first, or use cobra if users expect otherwise.
+- The `go` line in `go.mod` is a minimum; since Go 1.21 an older toolchain downloads the
+  newer one (`GOTOOLCHAIN=auto`), which fails in offline CI. It also sets language
+  semantics: per-iteration loop variables need `go 1.22` or later there.
+- `path.Join` always uses `/`; use `path/filepath` for disk paths. `//go:embed` patterns
+  are the reverse: slash-separated and relative to the source file.
+- Pass `ctx` as the first parameter; never store it on a struct. `defer cancel()` after
+  every `WithCancel` / `WithTimeout`.
+- Every goroutine needs a way out through `ctx.Done()`. Use `errgroup.WithContext` plus
+  `SetLimit(n)` over a raw `WaitGroup` so the first error cancels the rest.
+- `CGO_ENABLED=0` for static, cross-compilable binaries; a cgo dependency (for example
+  `mattn/go-sqlite3`) needs a C cross-toolchain. Prefer pure-Go alternatives.
+- `ioutil` is deprecated; use `os.ReadFile`, `os.WriteFile`, `io.ReadAll`.

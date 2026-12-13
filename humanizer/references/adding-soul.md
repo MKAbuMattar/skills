@@ -56,7 +56,7 @@ Important caveat: "adding soul" is not "making it casual". A formal academic ess
 If the user's text is in a register that excludes first-person and casual asides (legal, encyclopedia, press release), add soul through:
 - Specificity over abstraction.
 - Concrete examples over generic claims.
-- Real numbers, dates, names.
+- Real numbers, dates, names, taken from the source, never invented.
 - Owned uncertainty when uncertainty exists.
 - Rhythmic variation in sentence length.
 

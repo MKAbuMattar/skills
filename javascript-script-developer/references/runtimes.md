@@ -4,8 +4,9 @@ Load this when the user mentions Bun or Deno, or when "should I use Node or Bun?
 
 ## Node.js (the default)
 
-- **Floor:** Node 20 LTS (security maintenance through April 2026; active LTS).
-- **Ideal:** Node 22 LTS (active LTS through 2027).
+- **Floor:** Node 20 (end of life since April 2026; kept as the floor for older hosts).
+- **Ideal:** Node 24 LTS (supported through April 2028), or Node 22 (maintenance through
+  April 2027).
 - **Strengths:** widest ecosystem, longest track record, every npm package works.
 - **Weaknesses:** ESM/CJS interop still has rough edges; sometimes-ugly DX for TypeScript (separate transpile or `tsx`).
 

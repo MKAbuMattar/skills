@@ -1,6 +1,6 @@
 # Codebase Discovery Checklist
 
-Run this **before** designing the IA. The point is to learn what already exists so the new architecture *extends* it instead of replacing it. Use a background `Explore` subagent — you don't need to read every file, just enumerate what's there.
+Run this **before** designing the IA. The point is to learn what already exists so the new architecture *extends* it instead of replacing it. On a large repo, a background search subagent can enumerate this without filling your context; on a small one, read directly. Either way you don't need to read every file, just enumerate what's there.
 
 ## What to scan for
 

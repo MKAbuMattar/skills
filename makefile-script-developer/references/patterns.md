@@ -74,7 +74,8 @@ LOG_FILE   = $(LOG_DIR)/$(CMD)_$(TIMESTAMP).log
 define run_with_log
 	@mkdir -p $(LOG_DIR)
 	@echo "===== $(CMD) START $(TIMESTAMP) =====" | tee -a $(LOG_FILE)
-	@cd $(LAYER) && $(1) 2>&1 | sed 's/\x1b\[[0-9;]*m//g' | tee -a ../$(LOG_FILE); EXIT_CODE=$$?; \
+	@cd $(LAYER); EXIT_CODE=0; \
+	$(1) 2>&1 | sed 's/\x1b\[[0-9;]*m//g' | tee -a ../$(LOG_FILE) || EXIT_CODE=$$?; \
 	echo "===== $(CMD) END (EXIT: $$EXIT_CODE) =====" | tee -a ../$(LOG_FILE); \
 	exit $$EXIT_CODE
 endef
@@ -85,7 +86,9 @@ endef
 
 Notes:
 - `sed 's/\x1b\[[0-9;]*m//g'` strips ANSI color codes from the log file but leaves them on the terminal.
-- `EXIT_CODE=$$?` captures the pipeline's exit code (works because of `pipefail`).
+- `|| EXIT_CODE=$$?` captures the pipeline's exit code (non-zero from any stage, because
+  of `pipefail`). A plain `cmd; EXIT_CODE=$$?` never runs on failure: `-e` in
+  `.SHELLFLAGS` exits the shell first, so the END line would never be logged.
 - The `cd $(LAYER) && ... ../$(LOG_FILE)` pattern keeps the log path relative to the project root when `$(LAYER)` is a sub-directory.
 
 For a simpler one-liner logger:

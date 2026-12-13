@@ -89,8 +89,8 @@ Naïve fullscreen mode using `position: absolute` + flex causes the right panel 
   border: 1px solid var(--fg-faint);
   border-radius: 12px;
   padding: 12px 16px;
-  min-width: 0; /* CRITICAL — allows shrinking below intrinsic */
-  overflow: hidden; /* CRITICAL — clips text that doesn't fit */
+  min-width: 0; /* lets the panel shrink below its intrinsic width */
+  overflow: hidden; /* clips text that does not fit */
 }
 
 /* Hide narrative copy in fullscreen — keep only interactive controls */

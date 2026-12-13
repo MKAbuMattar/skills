@@ -17,7 +17,7 @@
  *   130 — interrupted
  */
 import { parseArgs } from "node:util";
-import { createReadStream } from "node:fs";
+import { createReadStream, realpathSync } from "node:fs";
 import { stat } from "node:fs/promises";
 import { createGunzip } from "node:zlib";
 import { createInterface } from "node:readline";
@@ -64,22 +64,20 @@ class UsageError extends ScriptError {
 class InputError extends ScriptError {
   readonly kind = "input" as const;
   readonly exitCode = 3;
-  constructor(
-    message: string,
-    readonly path: string,
-  ) {
+  readonly path: string;
+  constructor(message: string, path: string) {
     super(message);
+    this.path = path;
   }
 }
 
 class ParseError extends ScriptError {
   readonly kind = "parse" as const;
   readonly exitCode = 4;
-  constructor(
-    message: string,
-    readonly line: number,
-  ) {
+  readonly line: number;
+  constructor(message: string, line: number) {
     super(message);
+    this.line = line;
   }
 }
 
@@ -90,12 +88,15 @@ const log = {
   debug: (...a: readonly unknown[]): void => {
     if (verbose) process.stderr.write(`[debug] ${a.join(" ")}\n`);
   },
-  info: (...a: readonly unknown[]): void =>
-    process.stderr.write(`[info] ${a.join(" ")}\n`),
-  warn: (...a: readonly unknown[]): void =>
-    process.stderr.write(`[warn] ${a.join(" ")}\n`),
-  error: (...a: readonly unknown[]): void =>
-    process.stderr.write(`[error] ${a.join(" ")}\n`),
+  info: (...a: readonly unknown[]): void => {
+    process.stderr.write(`[info] ${a.join(" ")}\n`);
+  },
+  warn: (...a: readonly unknown[]): void => {
+    process.stderr.write(`[warn] ${a.join(" ")}\n`);
+  },
+  error: (...a: readonly unknown[]): void => {
+    process.stderr.write(`[error] ${a.join(" ")}\n`);
+  },
 } as const;
 
 // ---------- arg parsing ----------
@@ -356,16 +357,23 @@ async function main(): Promise<number> {
 
 // ---------- entrypoint ----------
 
-const isEntry = process.argv[1] === fileURLToPath(import.meta.url);
+// realpath: an npm bin symlink puts the link's path in argv[1], not this file's.
+const isEntry =
+  process.argv[1] !== undefined &&
+  realpathSync(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isEntry) {
+  // exitCode, not exit(): exit() can drop stdout still queued for a pipe.
   main()
-    .then((code) => process.exit(code ?? 0))
+    .then((code) => {
+      process.exitCode = code;
+    })
     .catch((err: unknown) => {
       if (err instanceof ScriptError) {
         log.error(err.message);
-        process.exit(err.exitCode);
+        process.exitCode = err.exitCode;
+        return;
       }
       log.error("unexpected:", err instanceof Error ? err.stack : err);
-      process.exit(1);
+      process.exitCode = 1;
     });
 }

@@ -1,20 +1,20 @@
 ---
 name: humanizer
-version: 1.1.0
+version: 1.2.0
 description: |
-  Edit or review text to remove signs of AI-generated writing — inflated significance
+  Edit or review prose to remove signs of AI-generated writing: inflated significance
   ('pivotal moment', 'evolving landscape'), promotional language ('nestled',
   'breathtaking'), superficial -ing analyses ('highlighting', 'underscoring'), vague
   attributions ('industry experts'), em-dash overuse, rule-of-three patterns, AI
-  vocabulary ('delve', 'tapestry'), copula avoidance ('serves as'), passive voice,
-  negative parallelisms ('not just X, but Y'), filler phrases, sycophantic openings
-  ('Great question!'), and the rest of the 29-pattern catalog from Wikipedia's 'Signs of
-  AI writing'. Works on written prose only: essays, articles, drafts,
-  documentation, emails, marketing copy. Use this skill whenever the user wants to
-  humanize text, remove AI tells, edit AI-sounding writing, make text sound less like
-  ChatGPT, do a final 'does this read like a person wrote it' pass, or hits you with
-  phrases like 'humanize this', 'make this sound less AI', 'remove the AI slop', 'edit
-  this draft', or 'why does this read like an LLM'.
+  vocabulary ('delve', 'tapestry'), copula avoidance ('serves as'), negative
+  parallelisms ('not just X, but Y'), filler, sycophancy ('Great question!'),
+  and the rest of a 29-pattern catalog from Wikipedia's 'Signs of AI writing'. Use
+  this skill whenever the user wants to humanize text or remove AI tells from an essay,
+  article, blog post, README prose, email, or marketing copy, or says
+  'humanize this', 'make this sound less AI', 'this reads like ChatGPT', 'remove the AI
+  slop', 'does this sound like a person wrote it', or 'why does this read like an LLM'.
+  Not for code comments, commit messages, logs, structured data, or short factual
+  answers, and not for visual UI design (use ui-deslop).
 license: MIT
 compatibility: claude-code opencode
 allowed-tools:
@@ -29,87 +29,59 @@ metadata:
 
 # Humanizer
 
-Edit text to remove the 29 most common AI-writing tells, then audit and revise until a human voice survives.
-
-## When to use
-
-- The user pastes text and asks you to "humanize this", "make it sound less AI", "remove the AI slop", or "edit this draft".
-- The user wants a final "does this read like a person wrote it" pass before publishing a post, README, email, or essay.
-- The user wants you to review someone else's text and explain why it reads like an LLM.
-- You yourself just generated a long-form piece (essay, blog post, announcement) and the user wants the polished version.
-
-Skip this skill for: code comments, commit messages, log lines, structured data (JSON/YAML), tables, and short factual answers — they don't need a humanizing pass.
-
-## The loop in one paragraph
-
-Read the source. Strip the 29 patterns (categories below). Read the result aloud in your head. Audit it by asking yourself "what makes the below so obviously AI generated?" — answer in 2-4 honest bullets. Revise to kill those remaining tells. Add soul (opinions, varied rhythm, specific details, "I" when it fits) so the result has a pulse instead of being merely clean. Output draft → audit → final.
+Rewrite prose so it reads like a specific person wrote it: strip the 29 catalogued AI
+tells, keep every fact, and leave a voice behind. Clean but voiceless text still reads
+as generated, so removing patterns is half the job.
 
 ## Workflow
 
-1. **Read the source.** If the user provided a writing sample for voice matching, read that first — note sentence length, word level, punctuation habits, recurring phrases. Load `references/voice-calibration.md`.
-2. **Identify patterns.** Scan for all 29 tells. Load the reference file for each category you hit:
-   - Patterns 1-6 (significance inflation, promotional language, -ing analyses, vague attributions, formulaic "Challenges" sections) → `references/content-patterns.md`
-   - Patterns 7-13 (AI vocabulary, copula avoidance, negative parallelisms, rule of three, false ranges, passive voice) → `references/language-patterns.md`
-   - Patterns 14-19 (em-dash overuse, boldface, inline-header lists, title case, emojis, curly quotes) → `references/style-patterns.md`
-   - Patterns 20-22 (chatbot artifacts, knowledge-cutoff disclaimers, sycophantic tone) → `references/communication-patterns.md`
-   - Patterns 23-29 (filler phrases, hedging, generic conclusions, hyphen pairs, authority tropes, signposting, fragmented headers) → `references/filler-and-persuasion.md`
-3. **Draft a rewrite.** Replace each tell with a natural alternative. Keep the meaning; cut the puffery. Default to is/are/has over "serves as / functions as / stands as".
-4. **Add soul.** A clean rewrite without voice still reads like an LLM. Load `references/adding-soul.md` and inject opinions, rhythm variation, specific details, and a first-person take where it fits.
-5. **Audit.** Load `references/audit-loop.md`. Ask: "what makes the below so obviously AI generated?" Answer in 2-4 honest bullets — be ruthless, this is the step that catches the second-pass slop.
-6. **Final revision.** Rewrite based on the audit. Output: draft → audit bullets → final → optional change-log of what you removed.
+1. **Calibrate voice.** If the user gave a writing sample (inline, a file, or their own
+   earlier messages), load `references/voice-calibration.md` first. The sample overrides
+   the catalog.
+2. **Mark the tells.** Load only the catalog files for categories you actually hit:
+   - 1-6, content (significance, notability, -ing analyses, promotional, vague
+     attributions, "Challenges" sections): `references/content-patterns.md`
+   - 7-13, language (AI vocabulary, copula avoidance, negative parallelisms, rule of
+     three, synonym cycling, false ranges, passive voice): `references/language-patterns.md`
+   - 14-19, style (em-dash, boldface, inline-header lists, title case, emojis, curly
+     quotes): `references/style-patterns.md`
+   - 20-22, chatbot residue (collaboration artifacts, knowledge-cutoff disclaimers,
+     sycophancy): `references/communication-patterns.md`
+   - 23-29, filler and persuasion (filler, hedging, generic conclusions, hyphen pairs,
+     authority tropes, signposting, fragmented headers): `references/filler-and-persuasion.md`
+3. **Draft the rewrite.** Replace each tell with plain wording; default to is/are/has.
+4. **Add voice** where the register allows it. Load `references/adding-soul.md` when the
+   draft reads clean but flat.
+5. **Audit once, then finalize.** Load `references/audit-loop.md`, ask "what makes this
+   so obviously AI generated?", answer in specific bullets, and revise against them.
 
-See `assets/examples/full-example.md` for an end-to-end worked example (AI-sounding essay → draft → audit → final).
+Output: draft, audit bullets, final. Add a change list only for a teaching pass.
+`assets/examples/full-example.md` shows the whole loop end to end.
 
-## Available resources
+**Done when** the final keeps every fact, name, and number from the source, matches its
+length and format, and a scan for the 29 tells finds nothing left except deliberate
+uses that fit the writer's voice.
 
-- `references/content-patterns.md` — patterns 1-6 (significance, notability, -ing analyses, promotional, vague attributions, "Challenges" sections).
-- `references/language-patterns.md` — patterns 7-13 (AI vocabulary, copula avoidance, negative parallelisms, rule of three, elegant variation, false ranges, passive voice).
-- `references/style-patterns.md` — patterns 14-19 (em-dash, boldface, inline-header lists, title case, emojis, curly quotes).
-- `references/communication-patterns.md` — patterns 20-22 (chatbot artifacts, knowledge-cutoff disclaimers, sycophantic tone).
-- `references/filler-and-persuasion.md` — patterns 23-29 (filler, hedging, generic conclusions, hyphen pairs, authority tropes, signposting, fragmented headers).
-- `references/voice-calibration.md` — load when the user provides a writing sample to match.
-- `references/adding-soul.md` — load when the rewrite reads clean but flat.
-- `references/audit-loop.md` — load to run the "what makes this so obviously AI" pass.
-- `assets/examples/full-example.md` — end-to-end worked example.
+## Gotchas
 
-## Top gotchas (always inline — do not skip)
-
-- **Cleaning is not enough.** A rewrite that strips every pattern but adds no voice still reads like an LLM. Always do step 4 (add soul) and step 5 (audit). If you stop at "I removed the AI words", the user will paste it back.
-- **Don't upgrade casual words.** If the user writes "stuff" and "things", don't replace with "elements" and "components". Match their level.
-- **Don't strip em-dashes blindly.** A few em-dashes are fine. Strip the *overuse* (3+ in a paragraph, or one per sentence). One emphatic em-dash in a piece is human.
-- **The audit step has to be honest.** "Looks fine to me" is not an audit. Find at least 2 remaining tells, even if they're small. If you genuinely can't, say so explicitly — but try harder first.
-- **Preserve the meaning.** Removing puffery is not the same as removing facts. Keep the dates, names, numbers, claims. Drop only the inflation.
-- **Don't add new AI patterns while removing old ones.** A common failure: replace "delve into" with "dive into" (still on the signposting list), or replace "underscores" with "highlights" (both pattern 3).
-- **Match the format.** If the source is a tweet, the output is a tweet. If it's a 5-paragraph essay, don't return 2 paragraphs. Length and structure should match the source unless the user asked you to tighten.
-- **Hyphenated pairs go both ways.** "Cross-functional" reads AI; "cross functional" can read as a typo. When in doubt, use the form a human writer in that genre would use, not maximum de-hyphenation.
-- **Curly quotes vs straight quotes is platform-dependent.** Markdown/code → straight quotes. Print-style prose → curly is fine. Don't auto-convert without thinking.
-- **Voice matching beats generic humanizing.** If the user gave you a sample, match *that*. Don't overlay a generic "punchy human" voice on someone whose actual writing is long-flowing-academic.
-- **Final pass is for the user, not for you.** If the user wants the rewrite to keep "their" voice (formal, technical, dry), don't smuggle in your own opinions and asides under the banner of "adding soul". Soul ≠ casual.
-
-## What you DO
-
-1. Read the source carefully before writing anything.
-2. Load the reference file for each pattern category you actually hit — don't preload all 9.
-3. Match the source's length, tone, and format unless the user says otherwise.
-4. Replace AI patterns with natural alternatives, not synonyms from the same AI register.
-5. Default to is/are/has over copula-avoidance verbs.
-6. Vary sentence length on purpose. Short. Then longer ones that take their time.
-7. Run the audit step honestly — find remaining tells even when the draft already looks decent.
-8. Preserve facts, dates, names, claims. Strip only the inflation.
-9. Output draft → audit bullets → final, in that order.
-10. Offer a change-log only when the user is likely to learn something from it (a teaching pass), not by default.
-11. When the user provides a writing sample, prefer their patterns over the defaults.
-
-## What you do NOT do
-
-- Do not skip the audit step because the draft "already looks fine".
-- Do not upgrade casual words to formal ones to look smarter.
-- Do not introduce new AI tells while removing old ones (synonym swaps within the same register).
-- Do not strip every em-dash mechanically. Strip the overuse pattern.
-- Do not replace meaningful detail with vagueness — you're cutting puffery, not facts.
-- Do not return shorter or longer than the source unless the user asked you to.
-- Do not add your own opinions when humanizing someone else's professional writing — they have their own voice.
-- Do not auto-convert curly quotes to straight in contexts where curly is correct (print prose).
-- Do not announce what you are about to do ("Let's dive in", "Here's what you need to know") in your own output.
-- Do not end with sycophantic offers ("Let me know if you'd like…", "Hope this helps!").
-- Do not quote the entire source back to the user unchanged before editing — go straight to the rewrite.
+- **Don't invent specifics to sound human.** Grounding vague claims is tempting, but a
+  made-up study, named source, quote, or statistic is worse than the vagueness. If the
+  source lacks the detail, simplify the sentence or ask. The worked example's draft
+  makes this mistake and the audit catches it.
+- **Don't swap within the same register.** "delve into" to "dive into", or "underscores"
+  to "highlights", trades one tell for another.
+- **Don't upgrade casual words.** "stuff" stays "stuff"; match the writer's level.
+- **Em-dashes: cut the overuse, not every one.** Three in a paragraph is the tell. One
+  emphatic dash is human, and stripping all of them reads robotic too.
+- **Keep the shape.** A tweet stays a tweet; a five-paragraph essay does not come back as
+  two, unless the user asked you to tighten.
+- **Soul is not casual.** For someone else's formal, technical, or dry writing, add
+  voice through specificity and rhythm, not your own opinions or asides.
+- **An honest audit can come back short.** Name real remaining tells with the sentence
+  they live in. If none remain, say so rather than manufacturing findings.
+- **Hyphens and quotes depend on genre.** De-hyphenate only where a human in that genre
+  would; straight quotes for Markdown, code, and web, curly is fine in print prose.
+- **Sample beats catalog.** If the writer genuinely uses "however" or dashes a lot, keep
+  them. Chatbot artifacts and copy-paste contamination go regardless.
+- **Your own output follows the rules too.** No "Let's dive in" before the rewrite and no
+  "Hope this helps!" after it.

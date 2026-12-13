@@ -214,7 +214,10 @@ The `-buildid=` clears the build ID, the last source of nondeterminism.
 | 1.23  | Iterators (`range over func`); `slices` enhancements |
 | 1.24  | `tool` directive in `go.mod`; experimental synctest  |
 
-For new tools, target the active major (currently 1.23). `go 1.23` in `go.mod` makes `go build` reject older toolchains.
+For new tools, target a supported release (Go supports the two most recent majors). Since
+Go 1.21 the `go` line is a minimum: an older toolchain with the default `GOTOOLCHAIN=auto`
+downloads the required version instead of failing, which surprises offline CI. Set
+`GOTOOLCHAIN=local` there to fail fast.
 
 ## When `go install` isn't enough
 

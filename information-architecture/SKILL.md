@@ -1,18 +1,19 @@
 ---
 name: information-architecture
-version: 1.0.0
+version: 1.1.0
 description: |
-  Plan the structural and execution architecture of a feature, app, or site — produce both
-  an `INFORMATION_ARCHITECTURE.md` (site map, navigation, content hierarchy, user flows,
-  URL strategy, naming conventions, component reuse map) AND a phased `PLAN.md` (phases by
-  impact/effort/risk, vertical-slice tasks with sub-tasks, dependencies, estimates, and a
-  detailed task breakdown with Why/How/Impact/Effort). Use this skill whenever the user
-  wants to plan a product or feature, design site structure, lay out information
-  architecture, map user flows, organize content, break work into phases, build a roadmap,
-  plan an implementation order, or hits you with phrases like "plan the IA", "map the
-  structure", "break this into tasks", "give me a roadmap", "phase out the work", "create
-  an enhancement plan", or "what should I build first". Also use when reviewing or
-  refactoring an existing IA or project plan.
+  Plan what to build and in what order: write an `INFORMATION_ARCHITECTURE.md` (site map,
+  navigation, content hierarchy, user flows, URL strategy, naming, component reuse) and a
+  phased `PLAN.md` (phases by impact/effort/risk, vertical-slice tasks, dependencies,
+  estimates, Why/How/Impact/Effort per task), or a flat `TASKS.md` for a small feature.
+  Use this skill whenever the user wants to plan a product, feature, app, or site before
+  building, design site structure or navigation, map user flows, organize content, or
+  phase work, with phrases like "plan the IA", "map the structure", "break this into
+  tasks", "give me a roadmap", "phase out the work", "create an enhancement plan", or
+  "what should I build first". Also use to revise an existing IA or plan document. Not for
+  stress-testing an idea in one report (use deep-discovery), not for resolving a plan's
+  open decisions through live Q&A (use plan-interview), and not for finding refactors in
+  existing code (use architecture-audit).
 license: MIT
 compatibility: claude-code opencode
 allowed-tools:
@@ -29,88 +30,99 @@ metadata:
 
 # Information Architecture
 
-Plan the structure **and** the execution. Two artifacts: `INFORMATION_ARCHITECTURE.md` (the structural skeleton) and `PLAN.md` (the phased delivery plan with vertical-slice tasks, sub-tasks, dependencies, and estimates).
+Plan the structure and the execution of something about to be built. Two artifacts:
+`INFORMATION_ARCHITECTURE.md` (the structural skeleton) and `PLAN.md` (phases, vertical-slice
+tasks, dependencies, estimates). Done means a builder can pick up the first task without
+asking what it means, and the IA extends the code that already exists instead of ignoring it.
 
 ## When to use
 
-- The user wants to plan a product, feature, app, or site before building.
-- The user wants to map navigation, content hierarchy, user flows, or URL strategy.
-- The user wants a roadmap, an enhancement plan, or "what should I build first".
-- A task chain ends in "and break it into phases / tasks I can pick up one at a time".
+- Plan a product, feature, app, or site before building.
+- Map navigation, content hierarchy, user flows, or URL strategy.
+- A roadmap, an enhancement plan, or "what should I build first".
+- "Break it into phases / tasks I can pick up one at a time".
 
 ## Output paths
 
-By default, save both documents under `<feature-slug>/` at the repo root:
+Save both documents under `<feature-slug>/` at the repo root:
 
 ```
 <feature-slug>/
 ├── INFORMATION_ARCHITECTURE.md    # structure: sitemap, nav, flows, conventions
-└── PLAN.md                         # execution: phases → tasks → sub-tasks
+└── PLAN.md                         # execution: phases -> tasks -> sub-tasks
 ```
 
-If the repo already uses a convention (`.design/<slug>/`, `.plan/<slug>/`, `docs/specs/<slug>/`, etc.) **use that instead** — never invent a parallel one.
+If the repo already has a convention (`.design/<slug>/`, `.plan/<slug>/`, `docs/specs/<slug>/`),
+use it; a parallel directory splits the project's planning docs in two.
 
 ### `TASKS.md` instead of `PLAN.md` (lightweight mode)
 
-For a small, focused feature — single page, single dialog, focused refactor — produce a flat `TASKS.md` instead of a phased `PLAN.md`. Use `assets/templates/TASKS.template.md`. Same vertical-slice rules and reuse tags (`Reuses` / `Modifies` / `New component`); same five sections (Foundation · Core UI · Interactions & States · Responsive & Polish · Review); no phase numbering, no Detailed Task Breakdown. Promote to `PLAN.md` only when scope grows past ~10 tasks or estimates / dependency tracking become useful.
+For a small feature (one page, one dialog, a focused refactor), write a flat `TASKS.md` from
+`assets/templates/TASKS.template.md`. Same vertical-slice rules and reuse tags (`Reuses` /
+`Modifies` / `New component`), same five sections (Foundation, Core UI, Interactions &
+States, Responsive & Polish, Review), no phase numbering, no Detailed Task Breakdown. Promote
+to `PLAN.md` once it passes ~10 tasks or needs estimates and dependency tracking.
 
 ## Workflow
 
-1. **Locate or gather context.** Look for an existing brief (`*BRIEF*.md`, `*SPEC*.md`, `README` of the feature folder). If none, ask the user one short paragraph: what is being built, for whom, and what success looks like. Don't conduct a long interview at this step.
-2. **Discover the existing codebase.** Spawn a background `Explore` subagent to learn what's already there — routing, navigation components, layout shells, existing pages, file-naming conventions, content models, dependencies. **Do not propose an architecture that ignores what's already built.** Load `references/discovery.md` for the full checklist of what to look for.
-3. **Interview lightly, with recommendations.** Ask 4–6 short questions about structure (primary user goals ranked by frequency, max nav depth, growing vs. fixed content, distinct user types, the "80% page", URL conventions). For each question, **propose your recommended answer** so the user can accept by default or push back. Don't ask without recommending.
-4. **Produce `INFORMATION_ARCHITECTURE.md`.** Copy `assets/templates/INFORMATION_ARCHITECTURE.template.md` and fill in: Site Map · Navigation Model (primary, secondary, utility, mobile) · Content Hierarchy (per major page) · User Flows · Naming Conventions · Component Reuse Map · Content Growth Plan · URL Strategy. Use the project's existing domain language consistently — pick one word per concept and use it everywhere.
-5. **Phase the work.** Group tasks into phases by **impact × effort × risk**, not by area. The default phase set: *Quick Wins* → *Core Feature Upgrades* → *Advanced Capabilities* → *Code Quality & Maintainability* → *Accessibility & Polish*. For small features two or three phases is enough — don't pad. Load `references/phasing.md` for the rationale and how to choose.
-6. **Slice tasks (and sub-tasks where needed).** Each task is a **vertical slice**: structure + styling + interaction in one shippable piece, independently buildable, independently verifiable, completable in a single session. Add sub-tasks only when a task has clearly separable interior steps (an integration with three independent endpoints, for example). Mark dependencies honestly. Order within each phase by: dependencies first → highest visual priority → highest risk first. Load `references/task-slicing.md` for the slicing rules.
-7. **Produce `PLAN.md`.** Copy `assets/templates/PLAN.template.md`. Fill in: Overview (one paragraph) · the phases with their `### TODO` checklists · the **Detailed Task Breakdown** (one section per TODO with Why · How · Impact · Effort).
-8. **Print a top-5 summary.** After writing both files, list the five most-impactful items in the plan and ask: *"Want me to start on the first one, or revise the plan?"*
+1. **Get the brief.** Look for one (`*BRIEF*.md`, `*SPEC*.md`, the feature folder's
+   `README`). If there is none, ask for one paragraph: what, for whom, what success looks
+   like. This is not the interview.
+2. **Discover the codebase before designing.** Routing, nav components, layout shells,
+   pages, naming conventions, content models, dependencies, package manager. Classify each
+   relevant piece as reuse, modify, or create. On a large repo a background search subagent
+   keeps the file dumps out of your context; on a small one, read directly. Load
+   `references/discovery.md` for the checklist and package-manager detection.
+3. **Interview lightly, with a recommendation on every question.** 4-6 short questions on
+   structure (top user goals by frequency, max nav depth, growing vs. fixed content, user
+   types, the "80% page", URL conventions), each with your proposed answer so the user can
+   accept or push back. The user's job is to react, not to design.
+4. **Write `INFORMATION_ARCHITECTURE.md`** from
+   `assets/templates/INFORMATION_ARCHITECTURE.template.md`: site map, navigation model
+   (primary, secondary, utility, mobile), content hierarchy, user flows, naming conventions,
+   component reuse map, content growth plan, URL strategy.
+5. **Phase by impact x effort x risk.** Default set for a large scope: Quick Wins, Core
+   Feature Upgrades, Advanced Capabilities, Code Quality & Maintainability, Accessibility &
+   Polish. Small features get two or three phases. Load `references/phasing.md` to choose.
+6. **Slice tasks.** Load `references/task-slicing.md` for the slice rules, sub-tasks,
+   dependency marking, ordering, and task naming.
+7. **Write `PLAN.md`** from `assets/templates/PLAN.template.md`: overview paragraph, phases
+   with `### TODO` checklists, and a Detailed Task Breakdown section per TODO (Why, How,
+   Impact, Effort). A task whose Why and Impact you cannot write is not ready to plan; send
+   it back to the user.
+8. **Hand off.** List the five highest-impact items and ask: "Want me to start on the first
+   one, or revise the plan?"
 
 ## Available resources
 
-- `assets/templates/INFORMATION_ARCHITECTURE.template.md` — IA doc skeleton.
-- `assets/templates/PLAN.template.md` — phased plan skeleton (phases, TODOs, task breakdown).
-- `assets/templates/TASKS.template.md` — flat lightweight alt for small features (no phase numbering, no Detailed Task Breakdown).
-- `assets/examples/team-knowledge-base/` — fully-worked pair (medium feature → IA + PLAN).
-- `assets/examples/small-dialog/` — fully-worked TASKS.md (small focused feature → flat list).
-- `references/discovery.md` — load when starting step 2 (codebase exploration checklist + package-manager detection).
-- `references/phasing.md` — load when designing step 5 (how to phase by impact × effort × risk; small / frontend / full feature shapes).
-- `references/task-slicing.md` — load when slicing step 6 (vertical-slice rules, dependency ordering, package-manager-aware commands).
+- `assets/templates/INFORMATION_ARCHITECTURE.template.md`: IA doc skeleton.
+- `assets/templates/PLAN.template.md`: phased plan skeleton.
+- `assets/templates/TASKS.template.md`: flat list for small features.
+- `assets/examples/team-knowledge-base/`: worked IA + PLAN pair for a medium feature.
+- `assets/examples/small-dialog/`: worked TASKS.md for a small feature.
+- `references/discovery.md`: load at step 2 (codebase checklist, package-manager table).
+- `references/phasing.md`: load at step 5 (phase shapes and how to pick).
+- `references/task-slicing.md`: load at step 6 (slice rules, dependencies, task format).
 
-## Top gotchas (always inline — do not skip)
+## Gotchas
 
-- **Don't propose an architecture that ignores existing code.** Discovery comes before design. If the project already has a routing layout / nav component / content model, the IA *extends* it.
-- **Vertical slices, not layers.** Never split a task into "build HTML", then "add CSS", then "wire JS". One task = one shippable piece of UI / behavior.
-- **Don't create "set up the project" tasks.** That's not a vertical slice. Foundational *components* (a layout shell, a tokens file) are fine; "init the repo" is not.
-- **Flat task lists.** No nesting deeper than one level of sub-tasks. Two levels of nesting is fine; three is unreadable.
-- **Phase by impact × effort × risk, not by area.** "All the auth stuff in Phase 1" is wrong if half of it is high-risk and half is quick-win — split them across phases.
-- **One word per concept, used everywhere.** "Project" and "Workspace" can't be the same thing in the IA — pick one. The Naming Conventions table is the contract.
-- **Recommend answers when interviewing.** Don't ask "what depth of navigation do you want?" — ask "I'd recommend max two levels of nav depth — sound right?". The user's job is to accept or push back, not to design.
-- **Mark `Blocked by` honestly.** If task B genuinely needs A done first, say so. If they're independent, say so. Inflated dependency chains kill parallelism.
-- **Detailed Task Breakdown is mandatory.** Every TODO gets a Why · How · Impact · Effort section. If you can't articulate Why and Impact, the task isn't ready to plan. (Only required in `PLAN.md`; `TASKS.md` skips it.)
-- **Use the project's package manager in every command.** Detect by lockfile (`uv.lock` / `poetry.lock` / `pdm.lock` / `Pipfile.lock` / `pnpm-lock.yaml` / `bun.lock` / `yarn.lock` / `package-lock.json` / `Cargo.lock` / `go.sum` / `Gemfile.lock` / `composer.lock`). Never write `pip install ...` if the repo uses `uv` or `poetry`; never write `npm install ...` if it uses `pnpm` or `bun`. Lockfile wins over manifest. See `references/discovery.md` "Package manager detection" for the full table.
-
-## What you DO
-
-1. Look for existing brief/spec first; if none, take one paragraph from the user — no long interview.
-2. Run discovery against the codebase before designing the IA.
-3. Use the project's existing domain language consistently.
-4. Interview with **recommended answers** (4–6 short questions max).
-5. Save both documents under `<feature-slug>/` at the repo root, or honor an existing `.design/`, `.plan/`, or `docs/specs/` convention.
-6. Phase by impact × effort × risk; small features get 2–3 phases, not 5.
-7. Slice tasks as vertical slices; mark dependencies; order by deps → visual priority → risk.
-8. Add sub-tasks only when a task has separable interior steps.
-9. Fill the Detailed Task Breakdown for *every* TODO (Why · How · Impact · Effort).
-10. Print a top-5 summary and offer to start on the first item.
-
-## What you do NOT do
-
-- Propose a brand-new architecture when the codebase already has structure to extend.
-- Split tasks by layer (HTML / CSS / JS).
-- Create "scaffold the repo" / "set up tooling" tasks — they're not vertical slices.
-- Nest task lists more than one level deep.
-- Phase by area instead of by impact × effort × risk.
-- Use multiple words for the same concept ("project" *and* "workspace" *and* "deck").
-- Ask interview questions without giving a recommendation alongside.
-- Inflate `Blocked by` chains — independent tasks should be marked as such so they can be picked up in parallel.
-- Skip the Detailed Task Breakdown.
-- Save plans into a parallel directory when an existing convention exists.
+- **Existing structure wins.** If the project has a routing layout, nav component, or
+  content model, the IA extends it. A clean-slate design that ignores it gets thrown away
+  at the first task.
+- **Vertical slices, not layers.** "Build HTML", "add CSS", "wire JS" as three tasks gives
+  three things nobody can verify alone. One task is one shippable piece of behavior.
+- **No "set up the project" tasks.** A layout shell or tokens file is a real foundation
+  task; "init the repo" or "configure the linter" is not. The first slice that needs the
+  linter installs it.
+- **Sub-tasks go one level deep.** Wanting a second level means the parent is two tasks.
+- **Phase by impact x effort x risk, not by area.** "All auth in Phase 1" is wrong when half
+  of it is a quick win and half is a risky rewrite.
+- **One word per concept.** "Project" and "Workspace" cannot both name the same thing. The
+  Naming Conventions table is the contract.
+- **Mark `Blocked by` honestly.** Only when B cannot be built or verified without A.
+  Preference-ordering marked as a blocker kills parallelism; independent tasks say "None".
+- **Use the project's package manager in every command.** The lockfile decides: a
+  `uv.lock` repo gets `uv add`, never `pip install`; a `pnpm-lock.yaml` repo gets
+  `pnpm add`. With no lockfile, ask once.
+- **Five phases for a one-page feature is padding.** It misstates the scope; use two or
+  three, or `TASKS.md`.

@@ -82,6 +82,9 @@ Deliverable shape: final plan or audit verdict, files to create/edit/split/remov
 ## Refinement (Q81-Q90)
 
 - Which trigger words should be added or removed from the description?
+- Does the description name the sibling skills it should not fire for ("Not for ...")?
+- Which lines shout (ALL-CAPS MUST/NEVER), script reasoning, or prescribe self-review rituals that a current model does unprompted?
+- Does it mandate subagents or fixed roles where saying when delegation helps would do?
 - Which instructions can be moved out of `SKILL.md` into references?
 - Which reference files are too small, too large, overlapping, or hard to route to?
 - Which examples are concrete enough to guide future agent runs?

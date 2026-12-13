@@ -66,9 +66,10 @@ sed -i 's/foo/bar/' file
 # ❌ macOS-only:
 sed -i '' 's/foo/bar/' file
 
-# ✅ Both:
-sed -i'' -e 's/foo/bar/' file
-# (no space between -i and '', and use -e to make positional intent explicit)
+# ✅ Both (a backup suffix is the one spelling GNU and BSD agree on):
+sed -i.bak -e 's/foo/bar/' file && rm -f file.bak
+# (`sed -i'' -e` is NOT portable: the shell drops the '', and BSD sed then takes
+#  `-e` as the backup suffix and writes `file-e`)
 ```
 
 Or detect:

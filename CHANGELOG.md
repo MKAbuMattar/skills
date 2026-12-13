@@ -8,6 +8,41 @@ rather than versioned at the repo level. A skill's own version bump is noted in 
 
 ## [Unreleased]
 
+### Changed
+
+- **Every skill, tuned for current models.** SKILL.md text across the 23 skills fell from
+  237 KB to 161 KB. Each skill drops verification rituals, ALL-CAPS boosters, scripted
+  reasoning, mandatory subagents, and DO/DON'T lists that repeated each other, then ends on
+  one concrete check with a retry limit. Gotchas sections lead, and every description names
+  its neighbours with a "Not for" line.
+- `skill-builder` teaches the same rules, and its scaffold and templates emit Gotchas and
+  "Done when" sections. Bumped to 1.1.0.
+- `deep-discovery` keeps its 100 questions out of the reply and no longer pushes the model
+  to invent a flaw at question 50. `plan-interview`, `information-architecture` and
+  `architecture-audit` state their boundaries with each other. Each bumped to 1.1.0.
+- `humanizer` (1.2.0) no longer forces a minimum number of findings or invents sources.
+  `ui-deslop` (2.1.0) merges its two procedures into one.
+- `makefile-script-developer` now needs GNU Make 3.82 or later: `.SHELLFLAGS`, which it
+  relies on, is ignored by the 3.81 that ships with macOS. Bumped to 1.1.0.
+
+### Fixed
+
+- `terraform-module-developer`: `validate-module.sh` no longer fails a module with the
+  `tests/` directory the skill tells you to add.
+- `linux-script-developer` and `makefile-script-developer`: `sed -i''` advice wrote a
+  `file-e` backup on macOS; the file-processor template no longer dies on `((n++))` under
+  `set -e` or loops forever on an unknown flag.
+- `typescript-script-developer`: templates now pass `tsc --strict` and run under plain
+  `node`. Both JS and TS entry guards work through an npm `bin` symlink.
+- `golang-script-developer` checks the `Close` error on files it writes.
+- `makefile-script-developer`: `run_with_log` logs its END line under `-e`.
+- `pre-commit-setup` drops `npx husky add`, removed in Husky 9, and stops contradicting
+  itself on Conventional Commits.
+- `gitops-cd-developer` sync-policy advice matches its own references and templates.
+- `interactive-deck-builder` points at discovery scripts that exist.
+- `autodream` hook recipes: PreCompact output never reaches the model, and a Stop hook
+  needs JSON output.
+
 ### Added
 
 - **Description eval harness** (roadmap #4). `__SCRIPTS__/eval-descriptions.py` scores each

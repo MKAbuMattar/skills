@@ -83,11 +83,11 @@ Each alignment is a one-line policy. Failing any alignment fails the gate, regar
 Default alignment catalog:
 
 | Alignment                               | Check                                                                                |
-| --------------------------------------- | ------------------------------------------------------------------------------------ | ------- | ---------- | ---------- | ------------ |
+| --------------------------------------- | ------------------------------------------------------------------------------------ |
 | `LICENSE file present`                  | `[ -f LICENSE ]`                                                                     |
 | `README has a Pipeline section`         | `grep -q '^## *Pipeline' README.md`                                                  |
 | `Last 50 commits ≥ 90% Conventional`    | Parse with `commitlint --from <50-back> --to HEAD`; count failures                   |
-| `Branch follows Gitflow regex`          | `git branch --show-current` matches `^(main                                          | develop | feature/.+ | release/.+ | hotfix/.+)$` |
+| `Branch follows Gitflow regex`          | `git branch --show-current` matches `^(main\|develop\|feature/.+\|release/.+\|hotfix/.+)$` |
 | `Image is signed by cosign`             | `cosign verify --key <pubkey> <image>@<digest>` exits 0                              |
 | `SBOM exists for this build`            | `[ -s sbom.cdx.json ]`                                                               |
 | `Pipeline updated GitOps repo`          | `git log -1 --grep='\[skip ci\]' origin/<gitops-branch>` returns this build's commit |

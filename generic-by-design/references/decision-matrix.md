@@ -156,4 +156,4 @@ But if the trigger list is suspiciously specific to one stack (only one vendor /
 
 Default to **mask**. The cost of an over-cautious mask is low (a slightly more abstract example). The cost of leaving a leak is high (the artifact is no longer shareable).
 
-But never silently mask the topic of the artifact. If you're about to mask a vendor name in a skill ABOUT that vendor, stop and re-read.
+The exception is the topic of the artifact. A vendor name in a skill about that vendor is the subject, not a leak; masking it silently changes what the artifact is about.
